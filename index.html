@@ -7,8 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {
-  tex: { inlineMath: [["\(", "\)"], ["$", "$"]], displayMath: [["\[", "\]"], ["$$", "$$"]] },
-  svg: { fontCache: "global" }
+  tex: {
+    inlineMath: [['\\(','\\)'], ['$', '$']],
+    displayMath: [['\\[','\\]'], ['$$','$$']]
+  },
+  svg: { fontCache: 'global' },
+  startup: {
+    typeset: false
+  }
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
@@ -16,12 +22,12 @@ window.MathJax = {
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#070a12;
-  --bg2:#0b1020;
-  --panel:rgba(16,20,36,0.78);
-  --panel2:rgba(11,16,28,0.92);
-  --card:#10182b;
-  --card2:#14213a;
+  --bg:#000000;
+  --bg2:#000000;
+  --panel:rgba(8,8,8,0.92);
+  --panel2:rgba(5,5,5,0.96);
+  --card:#050505;
+  --card2:#0a0a0a;
   --border:rgba(255,255,255,0.10);
   --border2:rgba(255,255,255,0.16);
   --text:#f4f7ff;
@@ -42,29 +48,22 @@ body{
   overflow-x:hidden;
   color:var(--text);
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(139,92,246,0.18), transparent 24%),
-    radial-gradient(circle at 85% 15%, rgba(34,211,238,0.16), transparent 22%),
-    radial-gradient(circle at 50% 100%, rgba(94,242,154,0.09), transparent 25%),
-    linear-gradient(180deg, var(--bg), var(--bg2));
+  background:#000;
 }
 body::before{
   content:'';
-  position:fixed;inset:-20%;
-  background:
-    radial-gradient(circle at 20% 30%, rgba(139,92,246,0.12), transparent 20%),
-    radial-gradient(circle at 80% 20%, rgba(34,211,238,0.10), transparent 18%),
-    radial-gradient(circle at 50% 80%, rgba(255,214,107,0.08), transparent 25%);
-  filter:blur(24px);
+  position:fixed;inset:0;
+  background:radial-gradient(circle at center, rgba(255,255,255,0.025), transparent 55%);
+  opacity:0.18;
   pointer-events:none;
   z-index:0;
 }
 body::after{
   content:'';
   position:fixed;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-image:linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
   background-size:100% 4px;
-  opacity:0.2;
+  opacity:0.10;
   pointer-events:none;
   z-index:9999;
 }
@@ -1152,7 +1151,7 @@ const QUESTION_BANK = [
     const n=pick([5,10,20,50,100]);
     const Itotal=n*I0;
     const exp=Math.round(Math.log10(Itotal));
-    const label=`10^${exp} W/m²`;
+    const label=`${fmtSci(Itotal)} W/m²`;
     return {
       q:`Satu sumber bunyi menghasilkan intensitas <b>${fmtSci(I0)}</b>. Jika <b>${n}</b> sumber identik berbunyi serentak, intensitas total adalah...`,
       given:[`I₁ = ${fmtSci(I0)}`,`n = ${n}`],
@@ -1804,9 +1803,62 @@ function toLatexFormula(raw){
   return s;
 }
 
+
+function renderOptionLabel(raw){
+  if(raw === null || raw === undefined) return '';
+  const s = String(raw).trim();
+
+  // Plain words stay as text; anything math-like gets MathJax treatment.
+  const mathLike = /[\\^_×√≈±≤≥∞{}]|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻−]|10\^|10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻−]/.test(s);
+  if(!mathLike){
+    return `\\(\\text{${escapeHtml(s)}}\\)`;
+  }
+
+  let tex = escapeHtml(s);
+
+  const supMap = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','−':'-'};
+  const subMap = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+
+  tex = tex.replace(/√([0-9A-Za-z().+-]+)/g, '\\sqrt{$1}');
+  tex = tex.replace(/([0-9A-Za-z.]+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻−]+)/g, (_, base, sup) => {
+    const exp = sup.split('').map(ch => supMap[ch] ?? ch).join('');
+    return `${base}^{${exp}}`;
+  });
+  tex = tex.replace(/([A-Za-z])([₀₁₂₃₄₅₆₇₈₉]+)/g, (_, base, sub) => {
+    const idx = sub.split('').map(ch => subMap[ch] ?? ch).join('');
+    return `${base}_{${idx}}`;
+  });
+
+  tex = tex
+    .replace(/→/g, '\\Rightarrow ')
+    .replace(/×/g, '\\times ')
+    .replace(/·/g, '\\cdot ')
+    .replace(/≈/g, '\\approx ')
+    .replace(/≤/g, '\\le ')
+    .replace(/≥/g, '\\ge ')
+    .replace(/∞/g, '\\infty ')
+    .replace(/°C/g, '\\,^{\\circ}\\mathrm{C}')
+    .replace(/°F/g, '\\,^{\\circ}\\mathrm{F}')
+    .replace(/m²/g, '\\mathrm{m^2}')
+    .replace(/cm²/g, '\\mathrm{cm^2}')
+    .replace(/mm²/g, '\\mathrm{mm^2}')
+    .replace(/m³/g, '\\mathrm{m^3}')
+    .replace(/cm³/g, '\\mathrm{cm^3}')
+    .replace(/kg\/m³/g, '\\mathrm{kg/m^3}')
+    .replace(/W\/m²/g, '\\mathrm{W/m^2}')
+    .replace(/L\/menit/g, '\\mathrm{L/menit}')
+    .replace(/\bHz\b/g, '\\mathrm{Hz}')
+    .replace(/\bPa\b/g, '\\mathrm{Pa}')
+    .replace(/\bN\b/g, '\\mathrm{N}')
+    .replace(/\bJ\b/g, '\\mathrm{J}')
+    .replace(/\bs\b/g, '\\mathrm{s}');
+
+  return `\\(${tex}\\)`;
+}
+
 function queueTypeset(){
   if(window.MathJax?.typesetPromise){
-    window.MathJax.typesetPromise().catch(()=>{});
+    window.MathJax.typesetPromise([document.getElementById('quizBody'), document.getElementById('reviewList')]).catch(()=>{});
   }
 }
 
@@ -1968,7 +2020,7 @@ function renderQuestion(){
   const optsHtml=(q.opts||[]).map((opt,i)=>`
     <button class="opt" id="opt${i}" onclick="selectAnswer(${i})">
       <span class="opt-letter">${letters[i]}</span>
-      <span class="opt-text">${opt.l}</span>
+      <span class="opt-text">${renderOptionLabel(opt.l)}</span>
     </button>
   `).join('');
 
@@ -2250,6 +2302,7 @@ function toggleExp(btn){
 // ══════════════════════════════════════
 updateHomeStats();
 updatePerkCounts();
+window.addEventListener('load', ()=>setTimeout(queueTypeset, 50));
 </script>
 </body>
 </html>
