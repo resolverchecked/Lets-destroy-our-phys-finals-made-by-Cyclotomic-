@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FISIKA XI — PAT Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\(", "\)"], ["$", "$"]], displayMath: [["\[", "\]"], ["$$", "$$"]] },
+  svg: { fontCache: "global" }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#070a12;
+  --bg2:#0b1020;
+  --panel:rgba(16,20,36,0.78);
+  --panel2:rgba(11,16,28,0.92);
+  --card:#10182b;
+  --card2:#14213a;
+  --border:rgba(255,255,255,0.10);
+  --border2:rgba(255,255,255,0.16);
+  --text:#f4f7ff;
+  --muted:#9ca8c9;
+  --dim:#6f7b9d;
+  --good:#5ef29a;
+  --bad:#ff6b81;
+  --warn:#ffd166;
+  --accent:#8b5cf6;
+  --accent2:#22d3ee;
+  --coin:#ffd66b;
+  --shadow:0 20px 60px rgba(0,0,0,0.35);
+  --radius:26px;
+}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--text);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(139,92,246,0.18), transparent 24%),
+    radial-gradient(circle at 85% 15%, rgba(34,211,238,0.16), transparent 22%),
+    radial-gradient(circle at 50% 100%, rgba(94,242,154,0.09), transparent 25%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+}
+body::before{
+  content:'';
+  position:fixed;inset:-20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(139,92,246,0.12), transparent 20%),
+    radial-gradient(circle at 80% 20%, rgba(34,211,238,0.10), transparent 18%),
+    radial-gradient(circle at 50% 80%, rgba(255,214,107,0.08), transparent 25%);
+  filter:blur(24px);
+  pointer-events:none;
+  z-index:0;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:100% 4px;
+  opacity:0.2;
+  pointer-events:none;
+  z-index:9999;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+}
+.screen.active{display:flex;flex-direction:column;}
+
+/* HOME */
+#homeScreen{
+  align-items:center;justify-content:center;
+  padding:40px 20px;
+  position:relative;overflow:hidden;
+}
+.home-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at center, black 35%, transparent 90%);
+  opacity:0.55;
+  pointer-events:none;
+}
+.home-corner{display:none;}
+.home-inner{
+  text-align:center;
+  max-width:920px;
+  width:100%;
+  position:relative;z-index:1;
+}
+.home-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:2.8px;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.04);
+  padding:10px 18px;border-radius:999px;
+  margin-bottom:28px;
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+}
+.home-badge span{
+  width:8px;height:8px;border-radius:50%;
+  background:linear-gradient(135deg, var(--good), var(--accent2));
+  box-shadow:0 0 16px rgba(94,242,154,0.7);
+}
+.home-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(68px,11vw,134px);
+  line-height:0.9;
+  letter-spacing:-4px;
+  margin-bottom:10px;
+  text-shadow:0 18px 50px rgba(0,0,0,0.35);
+}
+.home-title span{
+  color:transparent;
+  background:linear-gradient(135deg, var(--accent2), var(--good));
+  -webkit-background-clip:text;background-clip:text;
+}
+.home-subtitle{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;letter-spacing:2.8px;text-transform:uppercase;
+  color:var(--dim);margin-bottom:40px;
+}
+.mode-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  margin:0 auto 28px;
+}
+.mode-card{
+  background:linear-gradient(180deg, rgba(20,33,58,0.82), rgba(12,18,33,0.92));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  cursor:pointer;
+  text-align:left;
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+  backdrop-filter:blur(18px);
+}
+.mode-card::before{
+  content:'';
+  position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+.mode-card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:0 24px 70px rgba(0,0,0,0.42);}
+.mode-card:hover::before{transform:scaleX(1);}
+.mode-icon{font-size:30px;display:block;margin-bottom:14px;}
+.mode-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px;
+}
+.mode-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+.mode-tag{
+  display:inline-flex;margin-top:16px;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.8px;
+  color:var(--text);border:1px solid var(--border);
+  background:rgba(255,255,255,0.05);
+  padding:6px 10px;border-radius:999px;
+}
+.chapter-filter{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  margin-bottom:24px;
+}
+.cf-btn{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.8px;
+  text-transform:uppercase;
+  padding:10px 14px;border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);
+  color:var(--muted);cursor:pointer;
+  border-radius:999px;
+  transition:all .16s ease;
+}
+.cf-btn:hover,.cf-btn.on{
+  border-color:rgba(34,211,238,0.45);
+  color:var(--text);
+  background:rgba(34,211,238,0.11);
+}
+.home-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+  box-shadow:var(--shadow);
+}
+.hstat{
+  background:rgba(12,18,33,0.88);
+  padding:18px 12px;text-align:center;
+}
+.hstat-n{
+  font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;
+  color:var(--text);display:block;line-height:1;
+}
+.hstat-l{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--dim);text-transform:uppercase;margin-top:6px;
+}
+
+/* QUIZ */
+#quizScreen{padding:0;}
+.quiz-topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,12,22,0.75);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;
+  display:flex;align-items:center;gap:14px;
+  min-height:62px;
+}
+.qtb-mode{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);padding:6px 10px;border-radius:999px;
+  background:rgba(255,255,255,0.03);flex-shrink:0;
+}
+.qtb-progress{flex:1;display:flex;align-items:center;gap:10px;min-width:120px;}
+.qtb-track{
+  flex:1;height:10px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:999px;overflow:hidden;
+}
+.qtb-fill{
+  height:100%;background:linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+  border-radius:inherit;transition:width .35s ease;
+}
+.qtb-pct{
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);
+  min-width:34px;text-align:right;flex-shrink:0;
+}
+.qtb-timer{
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
+  color:var(--text);flex-shrink:0;
+  min-width:80px;text-align:center;
+  padding:8px 12px;border:1px solid var(--border);
+  border-radius:999px;background:rgba(255,255,255,0.03);
+}
+.qtb-timer.warn{color:var(--warn);border-color:rgba(255,209,102,0.35);}
+.qtb-timer.crit{color:var(--bad);border-color:rgba(255,107,129,0.45);animation:blink .7s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.45;}}
+.qtb-score{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--muted);flex-shrink:0;
+}
+.qtb-coins{
+  display:flex;align-items:center;gap:6px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--coin);flex-shrink:0;
+  border:1px solid rgba(255,214,107,0.22);
+  padding:8px 12px;border-radius:999px;
+  background:rgba(255,214,107,0.06);
+}
+.qtb-home{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  color:var(--muted);font-size:14px;
+  width:38px;height:38px;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .16s ease;
+}
+.qtb-home:hover{border-color:rgba(255,255,255,0.3);color:var(--text);transform:translateY(-1px);}
+
+/* PERKS */
+.perk-bar{
+  background:rgba(12,18,33,0.75);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;align-items:center;gap:10px;
+  overflow-x:auto;
+  backdrop-filter:blur(18px);
+}
+.perk-bar::-webkit-scrollbar{height:0;}
+.perk-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--dim);text-transform:uppercase;flex-shrink:0;
+  margin-right:4px;
+}
+.perk-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 14px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;font-size:12px;
+  transition:all .15s ease;flex-shrink:0;white-space:nowrap;
+  border-radius:999px;
+  font-family:'JetBrains Mono',monospace;
+}
+.perk-btn:hover:not(:disabled){border-color:rgba(255,214,107,0.35);color:var(--coin);transform:translateY(-1px);}
+.perk-btn:disabled{opacity:.32;cursor:default;}
+.perk-btn .perk-cost{
+  font-size:9px;color:var(--coin);
+  border:1px solid rgba(255,214,107,0.25);
+  padding:1px 5px;border-radius:999px;margin-left:4px;
+}
+.perk-btn .perk-count{
+  font-size:9px;background:rgba(255,255,255,0.06);
+  padding:1px 6px;color:var(--muted);border-radius:999px;
+}
+
+/* QUIZ BODY */
+.quiz-body{
+  flex:1;
+  max-width:940px;width:100%;
+  margin:0 auto;
+  padding:34px 20px 86px;
+}
+.q-meta{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:18px;
+}
+.q-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:52px;font-weight:700;color:rgba(255,255,255,0.18);
+  line-height:1;flex-shrink:0;letter-spacing:-2px;
+}
+.q-chapter-tag{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);padding:6px 10px;border-radius:999px;
+  background:rgba(255,255,255,0.03);
+}
+.q-shuffled{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;
+  color:var(--muted);margin-left:auto;text-transform:uppercase;
+}
+
+.q-card{
+  background:linear-gradient(180deg, rgba(18,27,47,0.95), rgba(12,18,33,0.96));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px;
+  margin-bottom:18px;
+  position:relative;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  animation:qIn .26s ease;
+}
+@keyframes qIn{from{opacity:0;transform:translateY(10px) scale(0.995);}to{opacity:1;transform:translateY(0) scale(1);}}
+.q-card::before{
+  content:'';
+  position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg, var(--accent), var(--accent2), var(--good));
+  opacity:.9;
+}
+.q-text{
+  font-size:18px;line-height:1.75;color:var(--text);
+  font-weight:500;
+}
+.q-formula{
+  margin:16px 0 4px;
+  padding:16px 18px;
+  background:rgba(7,10,18,0.7);
+  border:1px solid var(--border);
+  border-radius:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--accent2);
+  overflow-x:auto;
+}
+.q-formula mjx-container{font-size:1.05em;}
+.q-given{
+  margin-top:16px;padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.given-chip{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  padding:7px 10px;color:var(--muted);
+  border-radius:999px;
+}
+
+/* OPTIONS */
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.opt{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:16px 18px;
+  background:linear-gradient(180deg, rgba(18,27,47,0.88), rgba(13,20,35,0.94));
+  border:1px solid var(--border);
+  border-radius:20px;
+  cursor:pointer;transition:all .16s ease;
+  animation:qIn .26s ease backwards;
+  text-align:left;width:100%;
+  box-shadow:0 8px 28px rgba(0,0,0,0.16);
+}
+.opt:nth-child(1){animation-delay:.04s;}
+.opt:nth-child(2){animation-delay:.08s;}
+.opt:nth-child(3){animation-delay:.12s;}
+.opt:nth-child(4){animation-delay:.16s;}
+.opt:nth-child(5){animation-delay:.2s;}
+.opt:hover:not(:disabled){border-color:rgba(255,255,255,0.18);transform:translateY(-1px);background:linear-gradient(180deg, rgba(23,35,60,0.9), rgba(15,22,39,0.96));}
+.opt-letter{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  width:30px;height:30px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);color:var(--muted);
+  border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  transition:all .15s ease;margin-top:1px;
+}
+.opt-text{font-size:14px;color:var(--muted);line-height:1.6;transition:color .15s ease;padding-top:2px;}
+.opt:hover:not(:disabled) .opt-letter{border-color:rgba(255,255,255,0.22);color:var(--text);}
+.opt:hover:not(:disabled) .opt-text{color:var(--text);}
+.opt:disabled{cursor:default;}
+
+.opt.selected{border-color:rgba(255,255,255,0.20);background:rgba(255,255,255,0.05);}
+.opt.selected .opt-letter{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.22);color:var(--text);}
+.opt.selected .opt-text{color:var(--text);}
+.opt.correct{
+  border-color:rgba(94,242,154,0.45);
+  background:rgba(94,242,154,0.08);
+}
+.opt.correct .opt-letter{background:rgba(94,242,154,0.9);border-color:rgba(94,242,154,1);color:#08111b;}
+.opt.correct .opt-text{color:var(--good);}
+.opt.wrong{
+  border-color:rgba(255,107,129,0.45);
+  background:rgba(255,107,129,0.08);
+}
+.opt.wrong .opt-letter{background:rgba(255,107,129,0.92);border-color:rgba(255,107,129,1);color:#fff;}
+.opt.wrong .opt-text{color:var(--bad);text-decoration:line-through;}
+.opt.eliminated{opacity:.25;pointer-events:none;}
+
+/* EXPLANATION */
+.explanation{
+  display:none;
+  background:linear-gradient(180deg, rgba(10,15,27,0.9), rgba(7,10,18,0.98));
+  border:1px solid var(--border);
+  border-left:3px solid var(--good);
+  border-radius:20px;
+  padding:20px 22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+  animation:qIn .26s ease;
+}
+.explanation.show{display:block;}
+.exp-label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--good);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.exp-label::after{content:'';flex:1;height:1px;background:rgba(94,242,154,0.16);}
+.exp-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.exp-text strong{color:var(--accent2);font-family:'JetBrains Mono',monospace;font-size:12px;}
+.exp-steps{
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+  line-height:2;
+}
+.exp-steps .step{color:var(--text);}
+
+/* TOAST */
+.feedback-toast{
+  position:fixed;top:80px;right:20px;z-index:1000;
+  padding:12px 16px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  animation:toastIn .25s ease,toastOut .3s ease 1.7s forwards;
+  pointer-events:none;
+}
+.feedback-toast.good{background:var(--good);color:#08111b;}
+.feedback-toast.bad{background:var(--bad);color:#fff;}
+.feedback-toast.info{background:rgba(15,21,38,0.94);color:var(--text);border:1px solid var(--border);}
+@keyframes toastIn{from{opacity:0;transform:translateX(16px) translateY(-4px);}to{opacity:1;transform:translateX(0) translateY(0);}}
+@keyframes toastOut{from{opacity:1;}to{opacity:0;}}
+
+/* CARD FOOTER */
+.card-footer{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.btn{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.8px;
+  text-transform:uppercase;
+  padding:13px 18px;border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer;
+  border-radius:999px;
+  transition:all .16s ease;
+}
+.btn:hover:not(:disabled){border-color:rgba(255,255,255,0.22);color:var(--text);transform:translateY(-1px);}
+.btn.primary{
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#08111b;
+  border-color:transparent;
+  font-weight:700;
+}
+.btn.primary:hover{filter:saturate(1.08) brightness(1.02);}
+.btn:disabled{opacity:.25;cursor:default;}
+
+/* COIN POP */
+.coin-pop{
+  position:fixed;pointer-events:none;z-index:2000;
+  font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--coin);
+  text-shadow:0 6px 24px rgba(0,0,0,0.35);
+  animation:coinFloat 1.2s ease forwards;
+}
+@keyframes coinFloat{
+  0%{opacity:1;transform:translateY(0) scale(1);}
+  100%{opacity:0;transform:translateY(-84px) scale(.84);}
+}
+
+/* REVIEW */
+#reviewScreen{padding:40px 20px 80px;max-width:940px;margin:0 auto;width:100%;}
+.review-header{text-align:center;padding:34px 0 44px;}
+.review-grade{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(78px,14vw,160px);
+  line-height:1;letter-spacing:-5px;
+  margin-bottom:8px;
+}
+.review-sub{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2.2px;
+  color:var(--muted);text-transform:uppercase;
+}
+.review-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);margin-bottom:36px;border-radius:20px;overflow:hidden;
+}
+.rs{background:rgba(12,18,33,0.92);padding:20px;text-align:center;}
+.rs-n{
+  font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;
+  display:block;margin-bottom:4px;
+}
+.rs-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);}
+.rs-n.g{color:var(--good);}
+.rs-n.r{color:var(--bad);}
+.rs-n.a{color:var(--warn);}
+
+.review-list{display:flex;flex-direction:column;gap:10px;margin-bottom:34px;}
+.review-item{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:18px 18px;
+  background:linear-gradient(180deg, rgba(18,27,47,0.88), rgba(13,20,35,0.95));
+  border:1px solid var(--border);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.review-item.correct{border-left:3px solid var(--good);}
+.review-item.wrong{border-left:3px solid var(--bad);}
+.review-item.skipped{border-left:3px solid var(--dim);}
+.ri-num{
+  font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:rgba(255,255,255,0.22);
+  min-width:34px;flex-shrink:0;
+}
+.ri-body{flex:1;}
+.ri-q{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+.ri-ans{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.ri-your{color:var(--bad);}
+.ri-your.ok{color:var(--good);}
+.ri-correct{color:var(--good);}
+.ri-exp{
+  margin-top:10px;font-size:12px;color:var(--muted);
+  border-top:1px solid var(--border);padding-top:10px;
+  display:none;
+}
+.ri-exp.show{display:block;}
+.ri-toggle{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;
+  background:none;border:1px solid var(--border);color:var(--muted);
+  padding:6px 10px;border-radius:999px;cursor:pointer;margin-top:8px;
+  transition:all .15s ease;
+}
+.ri-toggle:hover{border-color:rgba(255,255,255,0.22);color:var(--text);}
+
+.review-actions{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+}
+
+/* SHOP */
+#shopScreen{
+  align-items:center;justify-content:flex-start;
+  padding:40px 20px;
+}
+.shop-inner{max-width:860px;width:100%;margin:0 auto;}
+.shop-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:28px;
+}
+.shop-title{
+  font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;letter-spacing:-3px;
+}
+.shop-coins{
+  font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--coin);
+  display:flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,214,107,0.22);padding:12px 18px;border-radius:999px;
+  background:rgba(255,214,107,0.07);
+}
+.shop-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:14px;margin-bottom:28px;
+}
+.shop-item{
+  background:linear-gradient(180deg, rgba(18,27,47,0.88), rgba(13,20,35,0.95));
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:22px;transition:all .18s ease;
+  box-shadow:var(--shadow);
+}
+.shop-item:hover{border-color:rgba(255,255,255,0.18);transform:translateY(-2px);}
+.si-icon{font-size:32px;margin-bottom:14px;display:block;}
+.si-name{
+  font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;
+  margin-bottom:8px;
+}
+.si-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.si-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.si-owned{
+  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);
+}
+.si-buy{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;
+  padding:8px 12px;border:1px solid rgba(255,214,107,0.22);
+  background:rgba(255,214,107,0.08);color:var(--coin);cursor:pointer;
+  transition:all .15s ease;
+  border-radius:999px;
+}
+.si-buy:hover{background:rgba(255,214,107,0.14);border-color:rgba(255,214,107,0.45);}
+.si-buy:disabled{opacity:.3;cursor:default;}
+
+/* UTILITY */
+.separator{height:1px;background:var(--border);margin:32px 0;}
+
+@media(max-width:900px){
+  .mode-cards{grid-template-columns:1fr;}
+  .home-stats{grid-template-columns:repeat(2,1fr);}
+  .quiz-topbar{flex-wrap:wrap;padding:12px 14px;gap:10px;}
+  .qtb-progress{order:4;flex-basis:100%;}
+  .quiz-body{padding:24px 14px 76px;}
+  .q-card{padding:22px;}
+  .q-text{font-size:16px;}
+  .review-stats{grid-template-columns:1fr 1fr;}
+  .review-item{padding:16px;}
+  .shop-header{flex-direction:column;align-items:flex-start;gap:14px;}
+}
+@media(max-width:560px){
+  .q-meta{flex-wrap:wrap;}
+  .q-shuffled{margin-left:0;}
+  .card-footer{flex-direction:column;align-items:stretch;}
+  .btn{width:100%;}
+  .home-title{letter-spacing:-3px;}
+}
+</style>
+
+</head>
+<body>
+
+<!-- ══════════ HOME ══════════ -->
+<div id="homeScreen" class="screen active">
+  <div class="home-grid-bg"></div>
+  <div class="home-corner tl"></div>
+  <div class="home-corner tr"></div>
+  <div class="home-corner bl"></div>
+  <div class="home-corner br"></div>
+
+  <div class="home-inner">
+    <div class="home-badge">
+      <span></span>PAT · Fisika · Kelas XI · Better Edition
+    </div>
+
+    <div class="home-title">FISIKA<br><span>XI</span></div>
+    <div class="home-subtitle">Fluida · Gelombang · Optika · Kalor · Termodinamika</div>
+
+    <div class="mode-cards">
+      <div class="mode-card" onclick="startMode('practice')">
+        <span class="mode-icon">⚡</span>
+        <div class="mode-name">Practice Mode</div>
+        <div class="mode-desc">Jawab soal dengan feedback langsung. Penjelasan muncul setelah setiap jawaban. Kumpulkan koin &amp; gunakan perks.</div>
+        <div class="mode-tag">Feedback Langsung</div>
+      </div>
+      <div class="mode-card" onclick="startMode('mock')">
+        <span class="mode-icon">🎯</span>
+        <div class="mode-name">Mock Test</div>
+        <div class="mode-desc">Simulasi ujian nyata. Timer 90 menit, 40 soal acak dengan angka yang bervariasi. Review lengkap setelah selesai.</div>
+        <div class="mode-tag">90 Menit · 40 Soal</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;">Filter Chapter</div>
+      <div class="chapter-filter">
+        <button class="cf-btn on" data-ch="all" onclick="setChapter(this,'all')">Semua</button>
+        <button class="cf-btn" data-ch="fs" onclick="setChapter(this,'fs')">Fluida Statis</button>
+        <button class="cf-btn" data-ch="fd" onclick="setChapter(this,'fd')">Fluida Dinamis</button>
+        <button class="cf-btn" data-ch="gb" onclick="setChapter(this,'gb')">Gelombang &amp; Bunyi</button>
+        <button class="cf-btn" data-ch="og" onclick="setChapter(this,'og')">Optika Gelombang</button>
+        <button class="cf-btn" data-ch="sk" onclick="setChapter(this,'sk')">Suhu &amp; Kalor</button>
+        <button class="cf-btn" data-ch="td" onclick="setChapter(this,'td')">Termodinamika</button>
+      </div>
+    </div>
+
+    <div class="home-stats">
+      <div class="hstat">
+        <span class="hstat-n" id="statTotal">40</span>
+        <span class="hstat-l">Total Soal</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-n" id="statBestScore">—</span>
+        <span class="hstat-l">Skor Terbaik</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-n" id="statCoins">0</span>
+        <span class="hstat-l">Koin</span>
+      </div>
+      <div class="hstat" style="cursor:pointer;" onclick="showShop()">
+        <span class="hstat-n">🛒</span>
+        <span class="hstat-l">Buka Shop</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-topbar">
+    <button class="qtb-home" onclick="goHome()" title="Kembali ke menu">✕</button>
+    <div class="qtb-mode" id="qtbMode">PRACTICE</div>
+    <div class="qtb-progress">
+      <div class="qtb-track"><div class="qtb-fill" id="qtbFill" style="width:0%"></div></div>
+      <div class="qtb-pct" id="qtbPct">0%</div>
+    </div>
+    <div class="qtb-timer" id="qtbTimer" style="display:none">90:00</div>
+    <div class="qtb-score" id="qtbScore">✓ 0 &nbsp; ✗ 0</div>
+    <div class="qtb-coins" id="qtbCoins">🪙 0</div>
+  </div>
+
+  <div class="perk-bar" id="perkBar">
+    <span class="perk-label">Perks</span>
+    <button class="perk-btn" id="perk5050" onclick="usePerk('5050')">
+      <span>⚡ 50/50</span><span class="perk-cost">🪙 30</span><span class="perk-count" id="cnt5050">0</span>
+    </button>
+    <button class="perk-btn" id="perkReveal" onclick="usePerk('reveal')">
+      <span>👁 Reveal</span><span class="perk-cost">🪙 60</span><span class="perk-count" id="cntReveal">0</span>
+    </button>
+    <button class="perk-btn" id="perkSkip" onclick="usePerk('skip')">
+      <span>⏭ Skip</span><span class="perk-cost">🪙 20</span><span class="perk-count" id="cntSkip">0</span>
+    </button>
+    <button class="perk-btn" id="perkFreeze" onclick="usePerk('freeze')">
+      <span>❄ Freeze</span><span class="perk-cost">🪙 50</span><span class="perk-count" id="cntFreeze">0</span>
+    </button>
+    <button class="perk-btn" id="perkDouble" onclick="usePerk('double')">
+      <span>✦ 2× Koin</span><span class="perk-cost">🪙 0</span><span class="perk-count" id="cntDouble">0</span>
+    </button>
+  </div>
+
+  <div class="quiz-body" id="quizBody"></div>
+</div>
+
+<!-- ══════════ REVIEW ══════════ -->
+<div id="reviewScreen" class="screen">
+  <div class="review-header">
+    <div class="review-grade" id="reviewGrade">—</div>
+    <div class="review-sub" id="reviewSub">loading...</div>
+  </div>
+  <div class="review-stats" id="reviewStats"></div>
+  <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:16px;">Detail Soal</div>
+  <div class="review-list" id="reviewList"></div>
+  <div class="review-actions">
+    <button class="btn primary" onclick="startMode(lastMode)">Ulangi</button>
+    <button class="btn" onclick="goHome()">Menu Utama</button>
+  </div>
+</div>
+
+<!-- ══════════ SHOP ══════════ -->
+<div id="shopScreen" class="screen">
+  <div class="shop-inner">
+    <div class="shop-header">
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Perk Shop</div>
+        <div class="shop-title">STORE</div>
+      </div>
+      <div class="shop-coins">🪙 <span id="shopCoins">0</span></div>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div style="text-align:center;">
+      <button class="btn" onclick="goHome()">← Kembali</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// QUESTION BANK — 40 QUESTIONS
+// Each question has a `gen()` function that randomizes numbers
+// but always produces integer or clean-decimal answers.
+// ══════════════════════════════════════════
+const QUESTION_BANK = [
+
+// ── FLUIDA STATIS (1-10) ──
+{
+  id:1, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const h = pick([0.4,0.5,0.6,0.8,1.0,1.2]);
+    const rho = 1000, g = 10;
+    const P = rho*g*h;
+    return {
+      q:`Seekor ikan berada dalam akuarium pada kedalaman <b>${h*100} cm</b> dari permukaan air. Massa jenis air 1000 kg/m³, g = 10 m/s². Berapa tekanan hidrostatis yang dialami ikan?`,
+      given:[`h = ${h*100} cm`,`ρ = 1000 kg/m³`,`g = 10 m/s²`],
+      formula:'P = ρgh',
+      ans:P,
+      unit:'Pa',
+      opts:shuffle([P, P*2, P/2, P+2000, P-2000].filter(v=>v>0).slice(0,4).map(n=>({v:n,l:`${n} Pa`}))),
+      explain:`Tekanan hidrostatis: <strong>P = ρgh</strong>`,
+      steps:[`P = 1000 × 10 × ${h}`,`P = ${P} Pa`]
+    };
+  }
+},
+{
+  id:2, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const h_air = pick([6,8,10,12]);
+    const rho_air=1000,rho_min=pick([600,700,800,900]);
+    const h_min = Math.round(rho_air*h_air/rho_min);
+    return {
+      q:`Tabung U berisi air (ρ = 1000 kg/m³) dan minyak (ρ = ${rho_min} kg/m³). Ketinggian air dari bidang batas adalah <b>${h_air} cm</b>. Berapa ketinggian minyak dari bidang batas?`,
+      given:[`h_air = ${h_air} cm`,`ρ_air = 1000`,`ρ_min = ${rho_min}`],
+      formula:'ρ₁h₁ = ρ₂h₂',
+      ans:h_min,
+      unit:'cm',
+      opts:shuffle([h_min,h_min+2,h_min-2,h_min+4].filter(v=>v>0).slice(0,4).map(n=>({v:n,l:`${n} cm`}))),
+      explain:`Keseimbangan tekanan pada tabung U: <strong>ρ_air × h_air = ρ_minyak × h_minyak</strong>`,
+      steps:[`h_min = (1000 × ${h_air}) / ${rho_min}`,`h_min = ${h_min} cm`]
+    };
+  }
+},
+{
+  id:3, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const A1=pick([4,5,8,10]); // cm²
+    const A2=pick([100,150,200,250]); // cm²
+    const F2=pick([2000,3000,4000,5000]);
+    const F1=Math.round(F2*A1/A2);
+    return {
+      q:`Dongkrak hidrolik: penampang kecil <b>${A1} cm²</b>, besar <b>${A2} cm²</b>. Gaya angkat ${F2} N. Berapa gaya tekan yang harus diberikan?`,
+      given:[`A₁ = ${A1} cm²`,`A₂ = ${A2} cm²`,`F₂ = ${F2} N`],
+      formula:'F₁/A₁ = F₂/A₂',
+      ans:F1,
+      unit:'N',
+      opts:shuffle([F1,F1+10,F1-10,F1+20].filter(v=>v>0).slice(0,4).map(n=>({v:n,l:`${n} N`}))),
+      explain:`Hukum Pascal: <strong>F₁ = F₂ × (A₁/A₂)</strong>`,
+      steps:[`F₁ = ${F2} × (${A1}/${A2})`,`F₁ = ${F1} N`]
+    };
+  }
+},
+{
+  id:4, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const m=pick([200,300,400,500,600]);// g
+    const V=pick([300,400,500,600,700]);// cm³
+    const rho_benda=Math.round(m/V*1000);
+    const rho_air=1000;
+    let state,cond;
+    if(rho_benda<rho_air){state='Terapung';cond='ρ_benda < ρ_air';}
+    else if(rho_benda===rho_air){state='Melayang';cond='ρ_benda = ρ_air';}
+    else{state='Tenggelam';cond='ρ_benda > ρ_air';}
+    const wrong=rho_benda<rho_air?['Tenggelam','Melayang']:['Terapung','Melayang'];
+    return {
+      q:`Benda bermassa <b>${m} gram</b>, volume <b>${V} cm³</b> dimasukkan ke dalam air (ρ = 1000 kg/m³). Kondisi benda adalah...`,
+      given:[`m = ${m} g`,`V = ${V} cm³`,`ρ_air = 1000 kg/m³`],
+      formula:'ρ_benda = m/V',
+      ans:state,
+      unit:'',
+      opts:shuffle([state,...wrong,'Tidak bisa ditentukan'].slice(0,4).map(n=>({v:n,l:n}))),
+      explain:`ρ_benda = ${m}/${V} × 1000 ≈ ${rho_benda} kg/m³. Karena ${cond}, benda <strong>${state}</strong>`,
+      steps:[`ρ_benda = m/V = (${m}×10⁻³)/(${V}×10⁻⁶)`,`ρ_benda = ${rho_benda} kg/m³`,`Kondisi: ${state}`]
+    };
+  }
+},
+
+{
+  id:5, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const m=pick([200,300,400,500]);// g
+    const V=pick([400,500,600,800]);// cm³
+    const rho_air=1000;
+    const rho_benda=Math.round(m/V*1000);
+    const isFloat=rho_benda<rho_air;
+    const isNeutral=rho_benda===rho_air;
+    const V_tercelup = isFloat ? Math.round((m/1000)/rho_air*1e6) : V;
+    const state = isFloat ? 'Terapung' : isNeutral ? 'Melayang' : 'Tenggelam';
+    return {
+      q:`Benda bermassa <b>${m} gram</b>, volume <b>${V} cm³</b> dimasukkan ke dalam air (ρ = 1000 kg/m³). Berapa volume benda yang tercelup?`,
+      given:[`m = ${m} g`,`V_total = ${V} cm³`,`ρ_air = 1000`],
+      formula:'F_apung = W → ρ_air × g × V_celup = m × g',
+      ans:V_tercelup,
+      unit:'cm³',
+      opts:shuffle([V_tercelup,V_tercelup+50,V_tercelup-50,V].filter(v=>v>0&&v<=V).slice(0,4).map(n=>({v:n,l:`${n} cm³`}))),
+      explain:isFloat
+        ? `Syarat terapung: gaya apung = berat benda. Karena ρ_benda = ${rho_benda} kg/m³ < 1000 kg/m³, benda ${state}.`
+        : `Karena ρ_benda = ${rho_benda} kg/m³ ${isNeutral ? '=' : '>'} 1000 kg/m³, benda ${state} sehingga volume tercelup = volume total.`,
+      steps:isFloat
+        ? [`V_celup = m/ρ_air = ${(m/1000).toFixed(3)}/1000`,`V_celup = ${V_tercelup} cm³`]
+        : [`ρ_benda = ${rho_benda} kg/m³`, `Benda ${state} → seluruh volume tercelup`, `V_celup = ${V} cm³`]
+    };
+  }
+},
+{
+
+  id:6, ch:'fs', chLabel:'Fluida Statis',
+  gen(){
+    const rho_cair=pick([800,900,1200]);
+    const W_udara=pick([40,50,60,80]);
+    const dW=pick([10,15,20,25]);
+    const W_cair=W_udara-dW;
+    const Fa=dW;
+    const V_benda=Fa/(rho_cair*10);// m³
+    const m_benda=W_udara/10;
+    const rho_benda=Math.round(m_benda/V_benda);
+    return {
+      q:`Benda ditimbang di udara: <b>${W_udara} N</b>, di dalam zat cair (ρ = ${rho_cair} kg/m³): <b>${W_cair} N</b>. Berapa massa jenis benda?`,
+      given:[`W_udara = ${W_udara} N`,`W_cair = ${W_cair} N`,`ρ_cair = ${rho_cair}`],
+      formula:'F_apung = W_udara - W_cair',
+      ans:rho_benda,
+      unit:'kg/m³',
+      opts:shuffle([rho_benda,rho_benda+200,rho_benda-200,rho_benda+500].filter(v=>v>0).slice(0,4).map(n=>({v:n,l:`${n} kg/m³`}))),
+      explain:`Gaya apung = ${W_udara}-${W_cair} = ${Fa} N. V = Fa/(ρg), ρ_benda = m/V`,
+      steps:[`Fa = ${Fa} N`,`V = ${Fa}/(${rho_cair}×10) = ${V_benda.toFixed(5)} m³`,`ρ = ${m_benda}/${V_benda.toFixed(5)} = ${rho_benda} kg/m³`]
+    };
+  }
+},
+
+// ── FLUIDA DINAMIS (7-14) ──
+{
+  id:7, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const d1=pick([4,6,8]);// cm diameter
+    const d2=pick([1,2]);
+    const v1=pick([1,2,3]);// m/s
+    const v2=v1*(d1/d2)**2;
+    return {
+      q:`Air mengalir di pipa berdiameter besar <b>${d1} cm</b> dengan kecepatan <b>${v1} m/s</b>, menuju pipa berdiameter kecil <b>${d2} cm</b>. Berapa kecepatan di pipa kecil?`,
+      given:[`d₁ = ${d1} cm`,`d₂ = ${d2} cm`,`v₁ = ${v1} m/s`],
+      formula:'A₁v₁ = A₂v₂ → v₂ = v₁(d₁/d₂)²',
+      ans:v2,
+      unit:'m/s',
+      opts:shuffle([v2,v2+4,v2-4,v2*2].filter(v=>v>0).slice(0,4).map(n=>({v:n,l:`${n} m/s`}))),
+      explain:`Kontinuitas: <strong>A₁v₁ = A₂v₂ → v₂ = v₁×(d₁/d₂)²</strong>`,
+      steps:[`v₂ = ${v1} × (${d1}/${d2})²`,`v₂ = ${v1} × ${(d1/d2)**2} = ${v2} m/s`]
+    };
+  }
+},
+{
+  id:8, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const V=pick([60,80,100,120,150]);// liter
+    const A=pick([2,3,4,5]);// cm²
+    const v=pick([2,3,4,5]);// m/s
+    const Q_Ls=A*v/10;// liter/s (A cm² × v m/s = A*100 cm³/s = A*v/10 L/s wait: A cm²*v m/s = A*10^-4 m²*v m/s = A*v*10^-4 m³/s = A*v*0.1 L/s)
+    const t=Math.round(V/Q_Ls);
+    return {
+      q:`Wadah bervolume <b>${V} liter</b> diisi pipa luas <b>${A} cm²</b>, kecepatan aliran <b>${v} m/s</b>. Berapa waktu mengisi wadah?`,
+      given:[`V = ${V} L`,`A = ${A} cm²`,`v = ${v} m/s`],
+      formula:'Q = Av, t = V/Q',
+      ans:t,
+      unit:'sekon',
+      opts:shuffle([t,t+10,t-10,t+20].filter(n=>n>0).slice(0,4).map(n=>({v:n,l:`${n} s`}))),
+      explain:`Q = A×v = ${A}×10⁻⁴ × ${v} = ${(A*v*1e-4).toFixed(4)} m³/s = ${Q_Ls.toFixed(2)} L/s`,
+      steps:[`Q = ${A}cm² × ${v}m/s = ${Q_Ls} L/s`,`t = ${V} / ${Q_Ls} = ${t} sekon`]
+    };
+  }
+},
+{
+  id:9, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    return {
+      q:`Pernyataan manakah yang BENAR mengenai syarat pesawat dapat terbang berdasarkan Hukum Bernoulli?`,
+      given:[],
+      formula:'P + ½ρv² + ρgh = konstan',
+      ans:'Kecepatan udara atas > bawah → tekanan atas < bawah',
+      unit:'',
+      opts:[
+        {v:'Kecepatan udara atas > bawah → tekanan atas < bawah',l:'v_atas > v_bawah → P_atas < P_bawah ✓'},
+        {v:'Kecepatan udara atas < bawah → tekanan atas > bawah',l:'v_atas < v_bawah → P_atas > P_bawah'},
+        {v:'Kecepatan sama di atas dan bawah',l:'v_atas = v_bawah'},
+        {v:'Tekanan sama di atas dan bawah',l:'P_atas = P_bawah'},
+      ],
+      explain:`Berdasarkan <strong>Hukum Bernoulli</strong>: makin cepat aliran, makin rendah tekanan. Sayap pesawat membuat udara atas lebih cepat → tekanan bawah lebih besar → gaya angkat.`,
+      steps:[`Bentuk sayap: udara atas lebih panjang jaraknya`,`v_atas > v_bawah`,`P_atas < P_bawah → ada gaya angkat ke atas`]
+    };
+  }
+},
+{
+  id:10, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const h=pick([1.0,1.25,1.5,2.0,2.5,3.2,4.5,5.0]);// m, kedalaman lubang
+    const g=10;
+    const v=Math.round(Math.sqrt(2*g*h)*10)/10;
+    const vSq=Math.round(2*g*h);
+    return {
+      q:`Tangki air bocor pada kedalaman <b>${h} m</b> dari permukaan air. Berapa kecepatan air keluar dari lubang? (g = 10 m/s²)`,
+      given:[`h = ${h} m`,`g = 10 m/s²`],
+      formula:'v = √(2gh)  [Torricelli]',
+      ans:`√${vSq}`,
+      unit:'m/s',
+      opts:shuffle([`√${vSq}`,`√${vSq+10}`,`√${vSq-10}`,`√${vSq*2}`].slice(0,4).map(n=>({v:n,l:n+' m/s'}))),
+      explain:`Teorema Torricelli (turunan Bernoulli): <strong>v = √(2gh)</strong>`,
+      steps:[`v = √(2 × 10 × ${h})`,`v = √${vSq} ≈ ${v} m/s`]
+    };
+  }
+},
+{
+  id:11, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const A=pick([2,3,4,5,6]);// cm²
+    const v=pick([0.5,1,1.5,2]);// m/s
+    const Q_m3=A*1e-4*v;// m³/s
+    const Q_Lmin=Math.round(Q_m3*1000*60);// L/min
+    return {
+      q:`Pipa air memiliki luas penampang <b>${A} cm²</b>. Kecepatan aliran <b>${v} m/s</b>. Berapa debit dalam liter/menit?`,
+      given:[`A = ${A} cm²`,`v = ${v} m/s`],
+      formula:'Q = Av',
+      ans:Q_Lmin,
+      unit:'L/menit',
+      opts:shuffle([Q_Lmin,Q_Lmin+6,Q_Lmin-6,Q_Lmin*2].filter(n=>n>0).slice(0,4).map(n=>({v:n,l:`${n} L/menit`}))),
+      explain:`Debit: <strong>Q = A × v</strong>`,
+      steps:[`Q = ${A}×10⁻⁴ × ${v} = ${Q_m3.toFixed(5)} m³/s`,`Q = ${Q_m3*1000*60} L/menit = ${Q_Lmin} L/menit`]
+    };
+  }
+},
+{
+  id:12, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const h=pick([0.2,0.45,0.5,0.8,1.25,2.0,3.2,5.0]);
+    const g=10;
+    const v=Math.sqrt(2*g*h);
+    const vSq=Math.round(2*g*h);
+    const hFromBottom=pick([1,2,3,4,5]);
+    const H=hFromBottom+h;
+    return {
+      q:`Wadah setinggi <b>${H} m</b> berisi air penuh. Kebocoran terjadi pada ketinggian <b>${hFromBottom} m</b> dari dasar. Berapa kecepatan air keluar?`,
+      given:[`H = ${H} m`,`h_bocor dari dasar = ${hFromBottom} m`,`h dari permukaan = ${h} m`],
+      formula:'v = √(2gh)  dimana h = jarak ke permukaan',
+      ans:`√${vSq}`,
+      unit:'m/s',
+      opts:shuffle([`√${vSq}`,`√${vSq+10}`,`√${vSq-5}`,`√${Math.round(2*g*hFromBottom)}`].slice(0,4).map(n=>({v:n,l:n+' m/s'}))),
+      explain:`h dari permukaan = ${H} - ${hFromBottom} = ${h} m. Torricelli: <strong>v = √(2gh)</strong>`,
+      steps:[`h = ${H} - ${hFromBottom} = ${h} m`,`v = √(2×10×${h}) = √${vSq} m/s`]
+    };
+  }
+},
+{
+  id:13, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const choices=[
+      {name:'Kapal selam',law:'Hukum Archimedes'},
+      {name:'Pompa hidrolik',law:'Hukum Pascal'},
+      {name:'Karburator',law:'Hukum Bernoulli'},
+      {name:'Menara air',law:'Hukum Torricelli'},
+    ];
+    const chosen=choices[Math.floor(Math.random()*choices.length)];
+    return {
+      q:`<b>${chosen.name}</b> merupakan penerapan dari...`,
+      given:[],
+      formula:'',
+      ans:chosen.law,
+      unit:'',
+      opts:shuffle(choices.map(c=>({v:c.law,l:c.law}))),
+      explain:`${chosen.name} bekerja berdasarkan prinsip <strong>${chosen.law}</strong>`,
+      steps:[`${chosen.name} → ${chosen.law}`]
+    };
+  }
+},
+{
+  id:14, ch:'fd', chLabel:'Fluida Dinamis',
+  gen(){
+    const A1=pick([30,40,50,60]);// cm²
+    const A2=pick([5,8,10,12]);
+    const dh=pick([5,10,15,20,25]);// cm
+    const g=10;
+    const rhoMercury=13600,rhoWater=1000;
+    // v1 from venturimeter: v1 = A2/sqrt(A1²-A2²) * sqrt(2g*dh*(rhoM/rhoW-1))
+    // For simplicity generate Q as integer
+    const factor=Math.sqrt(2*g*(dh/100)*(rhoMercury/rhoWater-1));
+    const A1m=A1*1e-4, A2m=A2*1e-4;
+    const Q_raw=A1m*A2m*factor/Math.sqrt(A1m**2-A2m**2);
+    const Q=Math.round(Q_raw*1e4)/1e4;
+    const Qnice=Math.round(Q*1000*10)/10;// L/s
+    return {
+      q:`Venturimeter: luas besar <b>${A1} cm²</b>, kecil <b>${A2} cm²</b>. Perbedaan ketinggian raksa (ρ=13600) adalah <b>${dh} cm</b>. Tentukan debit air.`,
+      given:[`A₁=${A1} cm²`,`A₂=${A2} cm²`,`Δh=${dh} cm`,`ρ_raksa=13600`],
+      formula:'Q = A₁A₂√(2gΔh(ρ_r/ρ_w−1)) / √(A₁²−A₂²)',
+      ans:`≈ ${Qnice}`,
+      unit:'L/s',
+      opts:shuffle([`≈ ${Qnice}`,`≈ ${Math.round((Qnice+0.5)*10)/10}`,`≈ ${Math.round((Qnice-0.5)*10)/10}`,`≈ ${Math.round(Qnice*2*10)/10}`].slice(0,4).map(n=>({v:n,l:n+' L/s'}))),
+      explain:`Substitusikan nilai ke rumus venturimeter. Rasio ρ_raksa/ρ_air = 13,6.`,
+      steps:[`2gΔh(ρ_r/ρ-1) = 2×10×${dh/100}×12,6`,`Q dihitung dari formula → ≈ ${Qnice} L/s`]
+    };
+  }
+},
+
+// ── GELOMBANG & BUNYI (15-24) ──
+{
+  id:15, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const L=pick([0.4,0.5,0.6,0.8,1.0]);// m panjang dawai
+    const m_g=pick([2,4,5,8,10]);// gram
+    const F=pick([40,80,100,120,160]);// N tegangan
+    const mu=m_g*1e-3/L;
+    const v=Math.sqrt(F/mu);
+    const f0=v/(2*L);
+    const n=pick([1,2,3]);
+    const fn=Math.round((n+1)*f0);
+    return {
+      q:`Dawai panjang <b>${L*100} cm</b>, massa <b>${m_g} g</b>, tegangan <b>${F} N</b>. Berapa frekuensi nada atas ke-<b>${n}</b>?`,
+      given:[`L=${L}m`,`m=${m_g}g`,`F=${F}N`],
+      formula:'f_n = (n+1)×v/(2L), v=√(F/μ)',
+      ans:fn,
+      unit:'Hz',
+      opts:shuffle([fn,fn+50,fn-50,fn+100].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} Hz`}))),
+      explain:`μ = m/L = ${m_g*1e-3}/${L} = ${mu.toFixed(4)} kg/m. v = √(${F}/${mu.toFixed(4)}) ≈ ${v.toFixed(1)} m/s. f₀ = ${f0.toFixed(1)} Hz`,
+      steps:[`μ = ${mu.toFixed(4)} kg/m`,`v = √(F/μ) ≈ ${v.toFixed(1)} m/s`,`f₀ = v/2L = ${f0.toFixed(1)} Hz`,`Nada atas ke-${n} = ${n+1}×f₀ = ${fn} Hz`]
+    };
+  }
+},
+{
+  id:16, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const f0=pick([100,150,200,250,300]);
+    const n=pick([1,2,3,4]);
+    const type=Math.random()>0.5?'terbuka':'tertutup';
+    let fn,formula;
+    if(type==='terbuka'){fn=(n+1)*f0;formula=`f_n = (n+1)×f₀`;}
+    else{fn=(2*n+1)*f0;formula=`f_n = (2n+1)×f₀`;}
+    return {
+      q:`Nada dasar pipa organa <b>${type}</b> adalah <b>${f0} Hz</b>. Berapa frekuensi nada atas ke-<b>${n}</b>?`,
+      given:[`f₀=${f0}Hz`,`Pipa ${type}`],
+      formula,
+      ans:fn,
+      unit:'Hz',
+      opts:shuffle([fn,fn+f0,fn-f0,fn+2*f0].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} Hz`}))),
+      explain:`Pipa ${type}: ${formula}`,
+      steps:[`f = ${type==='terbuka'?n+1:2*n+1} × ${f0} = ${fn} Hz`]
+    };
+  }
+},
+{
+  id:17, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const I0=pick([1e-6,1e-5,1e-4]);
+    const n=pick([5,10,20,50,100]);
+    const Itotal=n*I0;
+    const exp=Math.round(Math.log10(Itotal));
+    const label=`10^${exp} W/m²`;
+    return {
+      q:`Satu sumber bunyi menghasilkan intensitas <b>${fmtSci(I0)}</b>. Jika <b>${n}</b> sumber identik berbunyi serentak, intensitas total adalah...`,
+      given:[`I₁ = ${fmtSci(I0)}`,`n = ${n}`],
+      formula:'I_total = n × I',
+      ans:label,
+      unit:'',
+      opts:shuffle([label,`10^${exp+1} W/m²`,`10^${exp-1} W/m²`,`10^${exp+2} W/m²`].slice(0,4).map(x=>({v:x,l:x}))),
+      explain:`Intensitas bersifat aditif: <strong>I_total = n × I = ${n} × ${fmtSci(I0)} = ${fmtSci(Itotal)}</strong>`,
+      steps:[`I_total = ${n} × ${fmtSci(I0)} = ${fmtSci(Itotal)}`]
+    };
+  }
+},
+{
+  id:18, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const v=340;
+    const vs=pick([10,15,20,25,30,34]);
+    const f=pick([300,400,500,600,800]);
+    // source approaching listener
+    const fPrime=Math.round(f*v/(v-vs));
+    return {
+      q:`Sumber bunyi bergerak mendekati pendengar diam dengan kecepatan <b>${vs} m/s</b>. Cepat rambat bunyi 340 m/s, frekuensi sumber <b>${f} Hz</b>. Frekuensi yang didengar adalah...`,
+      given:[`v_bunyi=340 m/s`,`v_s=${vs} m/s`,`f_sumber=${f} Hz`],
+      formula:"f' = f × v/(v − v_s)",
+      ans:fPrime,
+      unit:'Hz',
+      opts:shuffle([fPrime,fPrime+25,fPrime-25,Math.round(f*v/(v+vs))].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} Hz`}))),
+      explain:`Efek Doppler, sumber mendekat: <strong>f' = f × v/(v − v_s)</strong>`,
+      steps:[`f' = ${f} × 340/(340−${vs})`,`f' = ${f} × ${340/(340-vs).toFixed(3)} = ${fPrime} Hz`]
+    };
+  }
+},
+{
+  id:19, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const r1=pick([1,2,3]);
+    const r2=r1*pick([2,3,4]);
+    const I1=pick([1e-3,1e-4,1e-2]);
+    const I2=I1*(r1/r2)**2;
+    const exp2=Math.round(Math.log10(I2));
+    const mantissa=Math.round(I2/Math.pow(10,exp2)*10)/10;
+    const label=mantissa===1?`10^${exp2} W/m²`:`${mantissa}×10^${exp2} W/m²`;
+    return {
+      q:`Intensitas bunyi di titik A (jarak <b>${r1} m</b>) adalah <b>${fmtSci(I1)}</b>. Berapa intensitas di titik B (jarak <b>${r2} m</b>)?`,
+      given:[`r_A=${r1}m`,`r_B=${r2}m`,`I_A=${fmtSci(I1)}`],
+      formula:'I ∝ 1/r²  →  I_B = I_A×(r_A/r_B)²',
+      ans:label,
+      unit:'',
+      opts:shuffle([label,`${mantissa*2}×10^${exp2} W/m²`,`${mantissa/2}×10^${exp2} W/m²`,`10^${exp2+1} W/m²`].slice(0,4).map(x=>({v:x,l:x}))),
+      explain:`I ∝ 1/r²: <strong>I_B = I_A × (r_A/r_B)²</strong>`,
+      steps:[`I_B = ${fmtSci(I1)} × (${r1}/${r2})²`,`I_B = ${fmtSci(I1)} × ${(r1/r2)**2} = ${label}`]
+    };
+  }
+},
+{
+  id:20, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const v=340;
+    const vp=pick([10,15,20,25,30]);
+    const f=pick([300,400,500,600]);
+    // listener approaches source
+    const fPrime=Math.round(f*(v+vp)/v);
+    return {
+      q:`Pendengar bergerak mendekati sumber diam dengan kecepatan <b>${vp} m/s</b>. Cepat rambat bunyi 340 m/s, frekuensi sumber <b>${f} Hz</b>. Frekuensi yang didengar?`,
+      given:[`v=340`,`v_p=${vp}`,`f=${f}`],
+      formula:"f' = f × (v + v_p)/v",
+      ans:fPrime,
+      unit:'Hz',
+      opts:shuffle([fPrime,fPrime+15,fPrime-15,Math.round(f*(v-vp)/v)].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} Hz`}))),
+      explain:`Efek Doppler, pendengar mendekati sumber: <strong>f' = f × (v+v_p)/v</strong>`,
+      steps:[`f' = ${f} × (340+${vp})/340`,`f' = ${f} × ${(v+vp)/v.toFixed(3)} = ${fPrime} Hz`]
+    };
+  }
+},
+{
+  id:21, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    // Nada organa tertutup variant with f0 given
+    const f0=pick([50,75,100,125,150]);
+    const n=pick([1,2,3]);
+    const fn=(2*n+1)*f0;
+    return {
+      q:`Pipa organa <b>tertutup</b> bernada dasar <b>${f0} Hz</b>. Nada atas ke-<b>${n}</b> yang dihasilkan adalah...`,
+      given:[`f₀=${f0}Hz`,`n=${n}`],
+      formula:'f_n = (2n+1)×f₀',
+      ans:fn,
+      unit:'Hz',
+      opts:shuffle([fn,fn+f0,(2*n+2)*f0,fn-f0].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} Hz`}))),
+      explain:`Pipa tertutup hanya menghasilkan harmonik ganjil: <strong>f_n = (2n+1)×f₀</strong>`,
+      steps:[`f_n = (2×${n}+1) × ${f0} = ${2*n+1} × ${f0} = ${fn} Hz`]
+    };
+  }
+},
+{
+  id:22, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const v=340;
+    const f_source=pick([300,400,500,600,700]);
+    const f_heard=pick([350,420,525,630,756]);
+    // compute v_s: f' = f * v/(v-vs) → vs = v(1 - f/f')
+    // but to get integer, let's construct it
+    const vs=pick([10,15,17,20,25,30,34]);
+    const f_src=pick([300,400,500]);
+    const f_hrd=Math.round(f_src*v/(v-vs));
+    return {
+      q:`Sumber bunyi bergerak mendekati pendengar. Cepat rambat bunyi 340 m/s, frekuensi sumber <b>${f_src} Hz</b>, frekuensi yang didengar <b>${f_hrd} Hz</b>. Berapa kecepatan sumber?`,
+      given:[`v=340`,`f_sumber=${f_src}`,`f'=${f_hrd}`],
+      formula:"v_s = v(1 - f/f')",
+      ans:vs,
+      unit:'m/s',
+      opts:shuffle([vs,vs+5,vs-5,vs+10].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} m/s`}))),
+      explain:`Dari Doppler: f' = f×v/(v-v_s) → v_s = v×(1 - f/f')`,
+      steps:[`v_s = 340×(1 - ${f_src}/${f_hrd})`,`v_s = 340×${(1-f_src/f_hrd).toFixed(4)} = ${vs} m/s`]
+    };
+  }
+},
+{
+  id:23, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const L0=pick([100,150,200]); // cm
+    const dL=pick([1,2,3,4,5]);
+    const strain=Math.round(dL/L0*1000)/1000;
+    return {
+      q:`Tali panjang mula-mula <b>${L0} cm</b> ditarik sehingga bertambah <b>${dL} cm</b>. Berapa regangan (strain) tali?`,
+      given:[`L₀=${L0}cm`,`ΔL=${dL}cm`],
+      formula:'e = ΔL/L₀',
+      ans:strain,
+      unit:'',
+      opts:shuffle([strain,Math.round((strain+0.005)*1000)/1000,Math.round((strain-0.002)*1000)/1000,Math.round(strain*2*1000)/1000].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x}`}))),
+      explain:`Regangan: <strong>e = ΔL/L₀ = ${dL}/${L0} = ${strain}</strong>`,
+      steps:[`e = ${dL}/${L0} = ${strain}`]
+    };
+  }
+},
+{
+  id:24, ch:'gb', chLabel:'Gelombang & Bunyi',
+  gen(){
+    const A=pick([2,4,5,8]);// mm² luas kawat
+    const F=pick([2,4,6,8,10]);// N gaya
+    const dL=pick([0.02,0.04,0.05,0.08]);// cm pertambahan
+    const L0=pick([40,50,80,100]);// cm panjang awal
+    // E = (F/A)/(dL/L0)
+    const sigma=F/(A*1e-6);// Pa
+    const eps=dL*1e-2/(L0*1e-2);
+    const E=sigma/eps;
+    const Eround=Math.round(E/1e8)*1e8;
+    const exp=Math.round(Math.log10(Eround));
+    const label=`${Eround/Math.pow(10,exp)}×10^${exp} N/m²`;
+    return {
+      q:`Kawat luas penampang <b>${A} mm²</b> ditarik gaya <b>${F} N</b>, bertambah panjang <b>${dL} cm</b> dari panjang awal <b>${L0} cm</b>. Modulus Young kawat adalah...`,
+      given:[`A=${A}mm²`,`F=${F}N`,`ΔL=${dL}cm`,`L₀=${L0}cm`],
+      formula:'E = (F/A)/(ΔL/L₀)',
+      ans:label,
+      unit:'',
+      opts:shuffle([label,`${Eround/Math.pow(10,exp)*2}×10^${exp} N/m²`,`${Eround/Math.pow(10,exp)/2}×10^${exp} N/m²`,`${Eround/Math.pow(10,exp)}×10^${exp+1} N/m²`].slice(0,4).map(x=>({v:x,l:x}))),
+      explain:`σ = F/A = ${F}/${A*1e-6} Pa. ε = ${dL*1e-2}/${L0*1e-2}. E = σ/ε`,
+      steps:[`σ = ${sigma.toExponential(2)} Pa`,`ε = ${eps}`,`E = ${E.toExponential(2)} ≈ ${label}`]
+    };
+  }
+},
+
+// ── OPTIKA GELOMBANG (25-29) ──
+{
+  id:25, ch:'og', chLabel:'Optika Gelombang',
+  gen(){
+    const n=pick([1,2,3]);
+    const theta=pick([30,45,60]);
+    const lam_nm=pick([400,500,600,700]);
+    // d sin(theta) = n*lambda → N = sin(theta)/(n*lam_nm*1e-9) per mm
+    const d=n*lam_nm*1e-9/Math.sin(theta*Math.PI/180);
+    const N=Math.round(1/d/1000);// garis per mm
+    return {
+      q:`Kisi difraksi menghasilkan maksimum orde ke-<b>${n}</b> pada sudut <b>${theta}°</b> untuk cahaya λ = <b>${lam_nm} nm</b>. Berapa jumlah garis per mm?`,
+      given:[`n=${n}`,`θ=${theta}°`,`λ=${lam_nm}nm`],
+      formula:'d sin θ = nλ  →  N = 1/d',
+      ans:N,
+      unit:'garis/mm',
+      opts:shuffle([N,N+100,N-100,N+200].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} garis/mm`}))),
+      explain:`d = nλ/sinθ = (${n}×${lam_nm}×10⁻⁹)/sin${theta}°. N = 1/d dalam garis/mm`,
+      steps:[`d = ${d.toExponential(3)} m`,`N = 1/(d×10⁻³) = ${N} garis/mm`]
+    };
+  }
+},
+{
+  id:26, ch:'og', chLabel:'Optika Gelombang',
+  gen(){
+    const lam_nm=pick([400,500,550,600,700]);
+    const d_mm=pick([0.2,0.3,0.4,0.5]);
+    const L=pick([0.5,1.0,1.5,2.0]);
+    const dy_mm=Math.round(lam_nm*1e-9*L/(d_mm*1e-3)*1e3*10)/10;
+    return {
+      q:`Celah ganda Young: λ = <b>${lam_nm} nm</b>, jarak antar celah <b>${d_mm} mm</b>, jarak layar <b>${L} m</b>. Jarak dua garis terang berdekatan?`,
+      given:[`λ=${lam_nm}nm`,`d=${d_mm}mm`,`L=${L}m`],
+      formula:'Δy = λL/d',
+      ans:dy_mm,
+      unit:'mm',
+      opts:shuffle([dy_mm,dy_mm+0.5,dy_mm-0.5,dy_mm*2].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} mm`}))),
+      explain:`Interferensi Young: <strong>Δy = λL/d</strong>`,
+      steps:[`Δy = (${lam_nm}×10⁻⁹ × ${L}) / (${d_mm}×10⁻³)`,`Δy = ${dy_mm} mm`]
+    };
+  }
+},
+{
+  id:27, ch:'og', chLabel:'Optika Gelombang',
+  gen(){
+    const lam_nm=pick([400,500,600,700]);
+    const a_mm=pick([0.05,0.1,0.2]);
+    const L=pick([1,1.5,2]);
+    const n=pick([1,2,3]);
+    const y_mm=Math.round(n*lam_nm*1e-9*L/(a_mm*1e-3)*1e3*10)/10;
+    return {
+      q:`Celah tunggal lebar <b>${a_mm} mm</b>, λ = <b>${lam_nm} nm</b>, jarak layar <b>${L} m</b>. Jarak garis gelap ke-<b>${n}</b> dari pusat?`,
+      given:[`a=${a_mm}mm`,`λ=${lam_nm}nm`,`L=${L}m`,`n=${n}`],
+      formula:'y = nλL/a',
+      ans:y_mm,
+      unit:'mm',
+      opts:shuffle([y_mm,y_mm+2,y_mm-2,y_mm*2].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} mm`}))),
+      explain:`Difraksi celah tunggal, gelap ke-n: <strong>y = nλL/a</strong>`,
+      steps:[`y = ${n} × ${lam_nm}×10⁻⁹ × ${L} / (${a_mm}×10⁻³)`,`y = ${y_mm} mm`]
+    };
+  }
+},
+{
+  id:28, ch:'og', chLabel:'Optika Gelombang',
+  gen(){
+    const r1=pick([1,2,3,4]);
+    const r2=r1*pick([2,3,4]);
+    const I1=pick([9,16,25,36,4]);// chosen to give integer I2 with ratio
+    const I2=Math.round(I1*(r1/r2)**2*100)/100;
+    const ratio=I1/I2;
+    return {
+      q:`Dua titik berjarak <b>${r1} m</b> dan <b>${r2} m</b> dari sumber bunyi. Intensitas di titik 1 adalah <b>${I1}×10⁻⁴ W/m²</b>. Intensitas di titik 2?`,
+      given:[`r₁=${r1}m`,`r₂=${r2}m`,`I₁=${I1}×10⁻⁴`],
+      formula:'I₂ = I₁×(r₁/r₂)²',
+      ans:`${I2}×10⁻⁴`,
+      unit:'W/m²',
+      opts:shuffle([`${I2}×10⁻⁴`,`${I2*2}×10⁻⁴`,`${I2/2}×10⁻⁴`,`${I1}×10⁻⁴`].slice(0,4).map(x=>({v:x,l:x+' W/m²'}))),
+      explain:`I ∝ 1/r²: I₂ = ${I1}×(${r1}/${r2})² = ${I2} dalam satuan 10⁻⁴`,
+      steps:[`I₂ = ${I1}×10⁻⁴ × (${r1}/${r2})²`,`I₂ = ${I2}×10⁻⁴ W/m²`]
+    };
+  }
+},
+{
+  id:29, ch:'og', chLabel:'Optika Gelombang',
+  gen(){
+    const lam_nm=pick([400,500,600,700]);
+    const d_mm=pick([0.2,0.3,0.4,0.5]);
+    const L=pick([1,1.5,2]);
+    const n=pick([1,2,3,4]);
+    const y_mm=Math.round(n*lam_nm*1e-9*L/(d_mm*1e-3)*1e3*10)/10;
+    return {
+      q:`Celah ganda: λ = <b>${lam_nm} nm</b>, d = <b>${d_mm} mm</b>, L = <b>${L} m</b>. Jarak terang pusat ke garis terang ke-<b>${n}</b>?`,
+      given:[`λ=${lam_nm}nm`,`d=${d_mm}mm`,`L=${L}m`,`n=${n}`],
+      formula:'y_n = nλL/d',
+      ans:y_mm,
+      unit:'mm',
+      opts:shuffle([y_mm,y_mm+1,y_mm-1,y_mm+2].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} mm`}))),
+      explain:`Jarak terang ke-n dari pusat: <strong>y_n = nλL/d</strong>`,
+      steps:[`y_n = ${n}×${lam_nm}×10⁻⁹×${L}/(${d_mm}×10⁻³)`,`y_n = ${y_mm} mm`]
+    };
+  }
+},
+
+// ── SUHU & KALOR (30-36) ──
+{
+  id:30, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const type=Math.random()>0.5?'Celsius→Fahrenheit':'Fahrenheit→Celsius';
+    if(type==='Celsius→Fahrenheit'){
+      const C=pick([20,40,60,80,100]);
+      const F=9/5*C+32;
+      return{
+        q:`Suhu <b>${C}°C</b> dikonversi ke Fahrenheit adalah...`,
+        given:[`T=${C}°C`],formula:'°F = (9/5×°C)+32',ans:F,unit:'°F',
+        opts:shuffle([F,F+10,F-10,F+20].map(x=>({v:x,l:`${x}°F`}))),
+        explain:`°F = 9/5×${C}+32 = ${F}°F`,steps:[`°F = (9/5×${C})+32 = ${F}°F`]
+      };
+    }else{
+      const F=pick([50,86,122,158,212]);
+      const C=Math.round((F-32)*5/9);
+      return{
+        q:`Suhu <b>${F}°F</b> dikonversi ke Celsius adalah...`,
+        given:[`T=${F}°F`],formula:'°C = (5/9)(°F−32)',ans:C,unit:'°C',
+        opts:shuffle([C,C+5,C-5,C+10].map(x=>({v:x,l:`${x}°C`}))),
+        explain:`°C = 5/9×(${F}−32) = ${C}°C`,steps:[`°C = 5/9×${F-32} = ${C}°C`]
+      };
+    }
+  }
+},
+{
+  id:31, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const L0=pick([1,2,3,4,5]);
+    const alpha=pick([1.1,1.2,1.5,2.0]); // ×10⁻⁵
+    const dT=pick([50,100,150,200]);
+    const dL=Math.round(L0*alpha*1e-5*dT*1e4)/1e4;
+    const Lf=Math.round((L0+dL)*1e4)/1e4;
+    return {
+      q:`Kawat panjang <b>${L0} m</b>, α = <b>${alpha}×10⁻⁵</b> /°C, dipanaskan ΔT = <b>${dT}°C</b>. Panjang akhir kawat?`,
+      given:[`L₀=${L0}m`,`α=${alpha}×10⁻⁵/°C`,`ΔT=${dT}°C`],
+      formula:'L = L₀(1 + αΔT)',
+      ans:Lf,
+      unit:'m',
+      opts:shuffle([Lf,Math.round((Lf+0.001)*1e4)/1e4,Math.round((Lf-0.001)*1e4)/1e4,Math.round((L0+dL*2)*1e4)/1e4].map(x=>({v:x,l:`${x} m`}))),
+      explain:`ΔL = L₀αΔT = ${L0}×${alpha}×10⁻⁵×${dT} = ${dL} m`,
+      steps:[`ΔL = ${dL} m`,`L_f = ${L0} + ${dL} = ${Lf} m`]
+    };
+  }
+},
+{
+  id:32, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const p=pick([1,2]);const l=pick([0.5,1,1.5]);// m
+    const beta=pick([2.2,2.4,3.0]); // ×10⁻⁵ (= 2α)
+    const dT=pick([50,100,150]);
+    const A0=p*l;
+    const dA=Math.round(A0*beta*1e-5*dT*1e6)/1e6;
+    const Af=Math.round((A0+dA)*1e6)/1e6;
+    return {
+      q:`Plat logam ${p}m × ${l}m dipanaskan ΔT = <b>${dT}°C</b>, β = <b>${beta}×10⁻⁵</b> /°C. Luas akhir plat?`,
+      given:[`p=${p}m`,`l=${l}m`,`β=${beta}×10⁻⁵/°C`,`ΔT=${dT}°C`],
+      formula:'A = A₀(1 + βΔT)',
+      ans:Af,
+      unit:'m²',
+      opts:shuffle([Af,A0,Af+0.002,Af-0.001].filter(x=>x>0).map(x=>({v:Math.round(x*1e4)/1e4,l:`${Math.round(x*1e4)/1e4} m²`}))),
+      explain:`ΔA = A₀βΔT = ${A0}×${beta}×10⁻⁵×${dT} = ${dA} m²`,
+      steps:[`A₀ = ${A0} m²`,`ΔA = ${dA} m²`,`A_f = ${Af} m²`]
+    };
+  }
+},
+{
+  id:33, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const m=pick([100,200,300,500]);// g es
+    const T1=pick([-20,-15,-10,-5]);// °C suhu es awal
+    const T2=pick([20,40,60,80]);// °C suhu akhir air
+    const c_es=2100,c_air=4200,L=336000;
+    const mk=m/1000;
+    const Q1=Math.round(mk*c_es*Math.abs(T1));
+    const Q2=Math.round(mk*L);
+    const Q3=Math.round(mk*c_air*T2);
+    const Qtotal=Q1+Q2+Q3;
+    return {
+      q:`Berapa kalor untuk mengubah <b>${m} g es pada ${T1}°C</b> menjadi air pada <b>${T2}°C</b>? (c_es=2100, c_air=4200 J/kg°C, L=336000 J/kg)`,
+      given:[`m=${m}g`,`T_es=${T1}°C`,`T_akhir=${T2}°C`],
+      formula:'Q = Q₁ + Q₂ + Q₃',
+      ans:Qtotal,
+      unit:'J',
+      opts:shuffle([Qtotal,Qtotal+5000,Qtotal-5000,Q1+Q2].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} J`}))),
+      explain:`3 tahap: memanaskan es, melebur, memanaskan air`,
+      steps:[`Q₁=mk×c_es×|ΔT|=${mk}×2100×${Math.abs(T1)}=${Q1}J`,`Q₂=mk×L=${mk}×336000=${Q2}J`,`Q₃=mk×c_air×T₂=${mk}×4200×${T2}=${Q3}J`,`Q_total=${Qtotal}J`]
+    };
+  }
+},
+{
+  id:34, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const kA=pick([50,100,150,200]);
+    const kB=pick([25,50,75,100]);
+    const TA=pick([200,250,300,400]);
+    const TB=pick([0,20,40,60]);
+    // Steady state: kA(TA-Tj)/L = kB(Tj-TB)/L
+    // Tj = (kA*TA + kB*TB)/(kA+kB)
+    const Tj=Math.round((kA*TA+kB*TB)/(kA+kB));
+    return {
+      q:`Dua batang logam disambung. k_A = <b>${kA}</b>, k_B = <b>${kB}</b> W/mK. Suhu ujung A = <b>${TA}°C</b>, ujung B = <b>${TB}°C</b>. Suhu di sambungan?`,
+      given:[`k_A=${kA}`,`k_B=${kB}`,`T_A=${TA}°C`,`T_B=${TB}°C`],
+      formula:'k_A(T_A−T_j) = k_B(T_j−T_B)',
+      ans:Tj,
+      unit:'°C',
+      opts:shuffle([Tj,Tj+10,Tj-10,Tj+20].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x}°C`}))),
+      explain:`Konduksi steady-state (seri). Arus kalor sama di kedua batang.`,
+      steps:[`${kA}(${TA}−Tj) = ${kB}(Tj−${TB})`,`${kA*TA}+${kB*TB} = (${kA+kB})Tj`,`Tj = ${Tj}°C`]
+    };
+  }
+},
+{
+  id:35, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const p=pick([1,2]);const l=pick([0.5,1.0]);const d=pick([0.003,0.005,0.008,0.01]);
+    const k=pick([0.5,0.8,1.0,1.2]);
+    const dT=pick([10,15,20,30]);
+    const A=p*l;
+    const H=Math.round(k*A*dT/d);
+    return {
+      q:`Jendela kaca ${p}m×${l}m, tebal <b>${d*100} cm</b>, k=<b>${k} W/mK</b>. Beda suhu kedua sisi <b>${dT}°C</b>. Laju kalor yang mengalir?`,
+      given:[`A=${p}×${l}=${A}m²`,`d=${d}m`,`k=${k}`,`ΔT=${dT}°C`],
+      formula:'H = kAΔT/d',
+      ans:H,
+      unit:'W',
+      opts:shuffle([H,H*2,Math.round(H/2),H+500].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} W`}))),
+      explain:`Konduksi termal: <strong>H = kAΔT/d</strong>`,
+      steps:[`H = ${k}×${A}×${dT}/${d}`,`H = ${H} W`]
+    };
+  }
+},
+{
+  id:36, ch:'sk', chLabel:'Suhu & Kalor',
+  gen(){
+    const A_ratio=pick([1,2,4]);
+    const T_ratio=pick([1,2,3]);
+    // P = εσAT⁴ → P₁/P₂ = (A₁/A₂)(T₁/T₂)⁴
+    const ratio=A_ratio*T_ratio**4;
+    return {
+      q:`Dua logam jenis sama. A₁:A₂ = <b>1:${A_ratio}</b>, T₁:T₂ = <b>${T_ratio}:1</b> (suhu mutlak). Perbandingan laju radiasi kalor P₁:P₂?`,
+      given:[`A₁/A₂=1/${A_ratio}`,`T₁/T₂=${T_ratio}/1`],
+      formula:'P = εσAT⁴ → P₁/P₂ = (A₁/A₂)(T₁/T₂)⁴',
+      ans:`${ratio}:${A_ratio}`,
+      unit:'',
+      opts:shuffle([`${ratio}:${A_ratio}`,`${ratio*2}:${A_ratio}`,`${T_ratio}:${A_ratio}`,`${A_ratio}:${ratio}`].slice(0,4).map(x=>({v:x,l:x}))),
+      explain:`P₁/P₂ = (1/${A_ratio})×(${T_ratio})⁴ = ${ratio}/${A_ratio}`,
+      steps:[`P₁/P₂ = (A₁/A₂)×(T₁/T₂)⁴`,`= (1/${A_ratio})×${T_ratio}⁴ = ${ratio}/${A_ratio}`]
+    };
+  }
+},
+
+// ── TERMODINAMIKA (37-40) ──
+{
+  id:37, ch:'td', chLabel:'Termodinamika',
+  gen(){
+    const T1=pick([200,250,300,400]);
+    const P1=pick([1,2,3]);
+    const V1=pick([4,6,8,10]);
+    const P2=pick([2,4,6]);
+    const V2=pick([4,6,8]);
+    const T2=Math.round(T1*P2*V2/(P1*V1));
+    return {
+      q:`Gas ideal: T₁ = <b>${T1} K</b>, P₁ = <b>${P1} atm</b>, V₁ = <b>${V1} L</b>. Setelah proses, P₂ = <b>${P2} atm</b>, V₂ = <b>${V2} L</b>. Berapa T₂?`,
+      given:[`T₁=${T1}K`,`P₁=${P1}atm`,`V₁=${V1}L`,`P₂=${P2}atm`,`V₂=${V2}L`],
+      formula:'P₁V₁/T₁ = P₂V₂/T₂',
+      ans:T2,
+      unit:'K',
+      opts:shuffle([T2,T2+50,T2-50,T2+100].filter(x=>x>0).slice(0,4).map(x=>({v:x,l:`${x} K`}))),
+      explain:`Hukum Gas Ideal: T₂ = T₁×P₂V₂/(P₁V₁)`,
+      steps:[`T₂ = ${T1} × (${P2}×${V2})/(${P1}×${V1})`,`T₂ = ${T2} K`]
+    };
+  }
+},
+{
+  id:38, ch:'td', chLabel:'Termodinamika',
+  gen(){
+    const Q=pick([400,500,600,800,1000]);
+    const W=pick([100,150,200,250,300]);
+    const dU=Q-W;
+    const sign=dU>=0?'+':'';
+    return {
+      q:`Sistem gas menerima kalor <b>${Q} J</b> dan melakukan usaha <b>${W} J</b>. Perubahan energi dalam sistem?`,
+      given:[`Q=${Q}J (diterima)`,`W=${W}J (dilakukan sistem)`],
+      formula:'ΔU = Q − W',
+      ans:dU,
+      unit:'J',
+      opts:shuffle([dU,Q,W,Q+W].filter((x,i,a)=>a.indexOf(x)===i).slice(0,4).map(x=>({v:x,l:`${x} J`}))),
+      explain:`Hukum I Termodinamika: <strong>ΔU = Q − W = ${Q} − ${W} = ${dU} J</strong>`,
+      steps:[`ΔU = Q − W`,`ΔU = ${Q} − ${W} = ${dU} J`]
+    };
+  }
+},
+{
+  id:39, ch:'td', chLabel:'Termodinamika',
+  gen(){
+    const TH=pick([400,500,600,800,1000]);
+    const TC=pick([200,250,300,400]);
+    const eta=Math.round((1-TC/TH)*100);
+    const Qserap=pick([500,800,1000,1200,1500,2000]);
+    const W=Math.round(Qserap*eta/100);
+    const Qbuang=Qserap-W;
+    return {
+      q:`Mesin Carnot: T_panas = <b>${TH} K</b>, T_dingin = <b>${TC} K</b>. Menyerap kalor <b>${Qserap} J</b>. Berapa usaha yang dihasilkan?`,
+      given:[`T_H=${TH}K`,`T_C=${TC}K`,`Q_serap=${Qserap}J`],
+      formula:'η = 1 − T_C/T_H,  W = ηQ',
+      ans:W,
+      unit:'J',
+      opts:shuffle([W,W+100,W-100,Qbuang].filter(x=>x>0&&x!==W||x===W).slice(0,4).map(x=>({v:x,l:`${x} J`}))),
+      explain:`η = 1−${TC}/${TH} = ${eta}%. W = η×Q = ${eta}%×${Qserap} = ${W} J`,
+      steps:[`η = 1−${TC}/${TH} = ${eta/100}`,`W = ${eta/100}×${Qserap} = ${W} J`]
+    };
+  }
+},
+{
+  id:40, ch:'td', chLabel:'Termodinamika',
+  gen(){
+    const TH=pick([600,750,800,1000]);
+    const TC=pick([300,375,400]);
+    const W=pick([300,400,500,600,800]);
+    const eta=1-TC/TH;
+    const Qserap=Math.round(W/eta);
+    const Qbuang=Qserap-W;
+    return {
+      q:`Mesin Carnot: T_H = <b>${TH} K</b>, T_C = <b>${TC} K</b>, menghasilkan usaha <b>${W} J</b>. Berapa kalor yang dibuang ke reservoir dingin?`,
+      given:[`T_H=${TH}K`,`T_C=${TC}K`,`W=${W}J`],
+      formula:'η=1−T_C/T_H, Q_serap=W/η, Q_buang=Q_serap−W',
+      ans:Qbuang,
+      unit:'J',
+      opts:shuffle([Qbuang,Qserap,W,Qbuang+100].filter((x,i,a)=>a.indexOf(x)===i).slice(0,4).map(x=>({v:x,l:`${x} J`}))),
+      explain:`η=${eta}, Q_serap=W/η=${Qserap}J, Q_buang=${Qserap}−${W}=${Qbuang}J`,
+      steps:[`η = 1−${TC}/${TH} = ${eta}`,`Q_serap = ${W}/${eta} = ${Qserap}J`,`Q_buang = ${Qserap}−${W} = ${Qbuang}J`]
+    };
+  }
+},
+];
+
+// ══════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(arr){
+  const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function fmtSci(n){
+  if(n===0)return'0';
+  const exp=Math.floor(Math.log10(Math.abs(n)));
+  const m=n/Math.pow(10,exp);
+  return m===1?`10^${exp}`:(`${Math.round(m*10)/10}×10^${exp}`);
+}
+
+
+function escapeHtml(s){
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+function roundNice(n, digits=6){
+  const p = 10 ** digits;
+  return Math.round((n + Number.EPSILON) * p) / p;
+}
+
+function sciParts(n){
+  if(!Number.isFinite(n) || n===0) return {m:'0', e:0};
+  const e = Math.floor(Math.log10(Math.abs(n)));
+  const m = n / 10 ** e;
+  return {m: roundNice(m, 6), e};
+}
+
+function formatAnyAnswer(v){
+  if(typeof v === 'number'){
+    if(Number.isInteger(v)) return String(v);
+    const abs = Math.abs(v);
+    if(abs >= 10000 || (abs > 0 && abs < 0.001)){
+      const {m, e} = sciParts(v);
+      const mantissa = Math.abs(m - 1) < 1e-9 ? '' : `${roundNice(m, 3)}×`;
+      return `${mantissa}10^${e}`;
+    }
+    return String(roundNice(v, 4)).replace(/\.0+$/,'');
+  }
+  return String(v);
+}
+
+function normalizeAnswer(v){
+  if(typeof v === 'number'){
+    return `num:${roundNice(v, 6)}`;
+  }
+  const raw = String(v).trim()
+    .replace(/\s+/g,'')
+    .replace(/[×·]/g,'*')
+    .replace(/[−–]/g,'-')
+    .replace(/,/g,'.');
+
+  const sci1 = raw.match(/^([+-]?\d*\.?\d+)\*?10\^([+-]?\d+)$/i);
+  if(sci1){
+    const val = Number(sci1[1]) * 10 ** Number(sci1[2]);
+    if(Number.isFinite(val)) return `num:${roundNice(val, 6)}`;
+  }
+
+  const simple = raw.match(/^[+-]?\d*\.?\d+$/);
+  if(simple){
+    const val = Number(raw);
+    if(Number.isFinite(val)) return `num:${roundNice(val, 6)}`;
+  }
+
+  return `txt:${raw.toLowerCase()}`;
+}
+
+function answersEqual(a,b){
+  return normalizeAnswer(a) === normalizeAnswer(b);
+}
+
+function toLatexFormula(raw){
+  if(!raw) return '';
+  const exact = {
+    'P = ρgh':'P=\\rho g h',
+    'ρ₁h₁ = ρ₂h₂':'\\rho_1 h_1 = \\rho_2 h_2',
+    'F₁/A₁ = F₂/A₂':'\\frac{F_1}{A_1} = \\frac{F_2}{A_2}',
+    'ρ_benda = m/V':'\\rho_{\\text{benda}} = \\frac{m}{V}',
+    'F_apung = W → ρ_air × g × V_celup = m × g':'F_{\\text{apung}} = W \\Rightarrow \\rho_{\\text{air}} g V_{\\text{celup}} = mg',
+    'F_apung = W_udara - W_cair':'F_{\\text{apung}} = W_{\\text{udara}} - W_{\\text{cair}}',
+    'A₁v₁ = A₂v₂ → v₂ = v₁(d₁/d₂)²':'A_1v_1 = A_2v_2 \\Rightarrow v_2 = v_1\\left(\\frac{d_1}{d_2}\\right)^2',
+    'Q = Av, t = V/Q':'Q=Av,\\quad t=\\frac{V}{Q}',
+    'P + ½ρv² + ρgh = konstan':'P + \\frac12 \\rho v^2 + \\rho gh = \\text{konstan}',
+    'v = √(2gh)  [Torricelli]':'v=\\sqrt{2gh}',
+    'Q = Av':'Q=Av',
+    'v = √(2gh)  dimana h = jarak ke permukaan':'v=\\sqrt{2gh}',
+    'Q = A₁A₂√(2gΔh(ρ_r/ρ_w−1)) / √(A₁²−A₂²)':'Q=\\frac{A_1A_2\\sqrt{2g\\Delta h\\left(\\frac{\\rho_r}{\\rho_w}-1\\right)}}{\\sqrt{A_1^2-A_2^2}}',
+    'f_n = (n+1)×v/(2L), v=√(F/μ)':'f_n=(n+1)\\frac{v}{2L},\\quad v=\\sqrt{\\frac{F}{\\mu}}',
+    'I_total = n × I':'I_{\\text{total}}=nI',
+    'I ∝ 1/r²  →  I_B = I_A×(r_A/r_B)²':'I \\propto \\frac1{r^2} \\Rightarrow I_B = I_A\\left(\\frac{r_A}{r_B}\\right)^2',
+    'f_n = (2n+1)×f₀':'f_n=(2n+1)f_0',
+    'e = ΔL/L₀':'e=\\frac{\\Delta L}{L_0}',
+    'E = (F/A)/(ΔL/L₀)':'E=\\frac{F/A}{\\Delta L/L_0}',
+    'd sin θ = nλ  →  N = 1/d':'d\\sin\\theta = n\\lambda \\Rightarrow N=\\frac1d',
+    'Δy = λL/d':'\\Delta y = \\frac{\\lambda L}{d}',
+    'y = nλL/a':'y=\\frac{n\\lambda L}{a}',
+    'y_n = nλL/d':'y_n=\\frac{n\\lambda L}{d}',
+    '°F = (9/5×°C)+32':'^\\circ F = \\frac95\\, ^\\circ C + 32',
+    '°C = (5/9)(°F−32)':'^\\circ C = \\frac59( ^\\circ F - 32)',
+    'L = L₀(1 + αΔT)':'L=L_0(1+\\alpha\\Delta T)',
+    'A = A₀(1 + βΔT)':'A=A_0(1+\\beta\\Delta T)',
+    'Q = Q₁ + Q₂ + Q₃':'Q = Q_1 + Q_2 + Q_3',
+    'k_A(T_A−T_j) = k_B(T_j−T_B)':'k_A(T_A-T_j)=k_B(T_j-T_B)',
+    'H = kAΔT/d':'H=\\frac{kA\\Delta T}{d}',
+    'P = εσAT⁴ → P₁/P₂ = (A₁/A₂)(T₁/T₂)⁴':'P=\\varepsilon\\sigma A T^4,\\quad \\frac{P_1}{P_2}=\\frac{A_1}{A_2}\\left(\\frac{T_1}{T_2}\\right)^4',
+    'P₁V₁/T₁ = P₂V₂/T₂':'\\frac{P_1V_1}{T_1}=\\frac{P_2V_2}{T_2}',
+    'ΔU = Q − W':'\\Delta U = Q-W',
+    'η = 1 − T_C/T_H,  W = ηQ':'\\eta = 1-\\frac{T_C}{T_H},\\quad W=\\eta Q',
+    'η=1−T_C/T_H, Q_serap=W/η, Q_buang=Q_serap−W':'\\eta = 1-\\frac{T_C}{T_H},\\quad Q_{\\text{serap}}=\\frac{W}{\\eta},\\quad Q_{\\text{buang}}=Q_{\\text{serap}}-W'
+  };
+  if(exact[raw]) return exact[raw];
+
+  // Generic cleanup for readable LaTeX-like output.
+  let s = String(raw)
+    .replace(/→/g,'\\Rightarrow')
+    .replace(/×/g,'\\times')
+    .replace(/·/g,'\\cdot')
+    .replace(/√/g,'\\sqrt')
+    .replace(/ρ/g,'\\rho')
+    .replace(/μ/g,'\\mu')
+    .replace(/λ/g,'\\lambda')
+    .replace(/σ/g,'\\sigma')
+    .replace(/η/g,'\\eta')
+    .replace(/ε/g,'\\varepsilon')
+    .replace(/Δ/g,'\\Delta')
+    .replace(/θ/g,'\\theta')
+    .replace(/π/g,'\\pi')
+    .replace(/∞/g,'\\infty')
+    .replace(/²/g,'^2')
+    .replace(/³/g,'^3')
+    .replace(/₀/g,'_0')
+    .replace(/₁/g,'_1')
+    .replace(/₂/g,'_2')
+    .replace(/₃/g,'_3')
+    .replace(/₄/g,'_4')
+    .replace(/₅/g,'_5')
+    .replace(/₆/g,'_6')
+    .replace(/₇/g,'_7')
+    .replace(/₈/g,'_8')
+    .replace(/₉/g,'_9');
+  return s;
+}
+
+function queueTypeset(){
+  if(window.MathJax?.typesetPromise){
+    window.MathJax.typesetPromise().catch(()=>{});
+  }
+}
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let state={
+  mode:'practice',
+  chapter:'all',
+  questions:[],
+  idx:0,
+  score:0,
+  wrong:0,
+  skipped:0,
+  coins: parseInt(localStorage.getItem('coins')||'0'),
+  bestScore: parseInt(localStorage.getItem('bestScore')||'0'),
+  perks:{
+    '5050':parseInt(localStorage.getItem('p5050')||'0'),
+    'reveal':parseInt(localStorage.getItem('pReveal')||'0'),
+    'skip':parseInt(localStorage.getItem('pSkip')||'0'),
+    'freeze':parseInt(localStorage.getItem('pFreeze')||'0'),
+    'double':parseInt(localStorage.getItem('pDouble')||'0'),
+  },
+  timerInterval:null,
+  timeLeft:90*60,
+  frozen:false,
+  doubleActive:false,
+  answered:false,
+  history:[],
+  activeQuestion:null,
+};
+let lastMode='practice';
+
+const SHOP_ITEMS=[
+  {id:'5050',icon:'⚡',name:'50/50',desc:'Eliminasi 2 opsi salah. Aktif saat menjawab.',cost:30},
+  {id:'reveal',icon:'👁',name:'Reveal Answer',desc:'Langsung tunjukkan jawaban benar.',cost:60},
+  {id:'skip',icon:'⏭',name:'Skip Question',desc:'Lewati soal tanpa penalti skor.',cost:20},
+  {id:'freeze',icon:'❄',name:'Time Freeze',desc:'Bekukan timer 60 detik. (Mock mode)',cost:50},
+  {id:'double',icon:'✦',name:'2× Coin',desc:'Koin double untuk 5 soal berikutnya.',cost:80},
+];
+
+// ══════════════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════════════
+function saveState(){
+  localStorage.setItem('coins',state.coins);
+  localStorage.setItem('bestScore',state.bestScore);
+  localStorage.setItem('p5050',state.perks['5050']);
+  localStorage.setItem('pReveal',state.perks['reveal']);
+  localStorage.setItem('pSkip',state.perks['skip']);
+  localStorage.setItem('pFreeze',state.perks['freeze']);
+  localStorage.setItem('pDouble',state.perks['double']);
+}
+
+// ══════════════════════════════════════
+// SCREENS
+// ══════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome(){
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  saveState();
+  updateHomeStats();
+  showScreen('homeScreen');
+}
+
+function showShop(){
+  renderShop();
+  showScreen('shopScreen');
+}
+
+function updateHomeStats(){
+  document.getElementById('statCoins').textContent=state.coins;
+  document.getElementById('statBestScore').textContent=state.bestScore>0?state.bestScore+'%':'—';
+}
+
+// ══════════════════════════════════════
+// CHAPTER FILTER
+// ══════════════════════════════════════
+function setChapter(btn,ch){
+  document.querySelectorAll('.cf-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  state.chapter=ch;
+  const pool=ch==='all'?QUESTION_BANK:QUESTION_BANK.filter(q=>q.ch===ch);
+  document.getElementById('statTotal').textContent=pool.length;
+}
+
+// ══════════════════════════════════════
+// START MODE
+// ══════════════════════════════════════
+function startMode(mode){
+  lastMode=mode;
+  state.mode=mode;
+  state.idx=0;state.score=0;state.wrong=0;state.skipped=0;
+  state.answered=false;state.history=[];state.frozen=false;
+  state.doubleActive=false;
+
+  // Build + shuffle question pool
+  const pool=state.chapter==='all'?[...QUESTION_BANK]:QUESTION_BANK.filter(q=>q.ch===state.chapter);
+  const shuffled=shuffle(pool).slice(0,mode==='mock'?40:pool.length);
+  // Generate question data
+  state.questions=shuffled.map(qDef=>{
+    const data=qDef.gen();
+    data.id=qDef.id;data.ch=qDef.ch;data.chLabel=qDef.chLabel;
+    return data;
+  });
+
+  // Timer
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  if(mode==='mock'){
+    state.timeLeft=90*60;
+    state.timerInterval=setInterval(tickTimer,1000);
+  }
+
+  // UI
+  document.getElementById('qtbMode').textContent=mode==='mock'?'MOCK TEST':'PRACTICE';
+  document.getElementById('qtbTimer').style.display=mode==='mock'?'flex':'none';
+  updatePerkCounts();
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function tickTimer(){
+  if(state.frozen)return;
+  state.timeLeft--;
+  const m=Math.floor(state.timeLeft/60);
+  const s=state.timeLeft%60;
+  const el=document.getElementById('qtbTimer');
+  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className='qtb-timer'+(state.timeLeft<300?' crit':state.timeLeft<600?' warn':'');
+  if(state.timeLeft<=0){clearInterval(state.timerInterval);endQuiz();}
+}
+
+// ══════════════════════════════════════
+// RENDER QUESTION
+// ══════════════════════════════════════
+function renderQuestion(){
+  const total=state.questions.length;
+  if(state.idx>=total){endQuiz();return;}
+  const q=state.questions[state.idx];
+  state.activeQuestion=q;
+  state.answered=false;
+
+  // Progress
+  const pct=Math.round(state.idx/total*100);
+  document.getElementById('qtbFill').style.width=pct+'%';
+  document.getElementById('qtbPct').textContent=pct+'%';
+  document.getElementById('qtbScore').textContent=`✓ ${state.score}  ✗ ${state.wrong}`;
+  document.getElementById('qtbCoins').textContent=`🪙 ${state.coins}`;
+  updatePerkCounts();
+
+  const letters=['A','B','C','D','E'];
+  const givenHtml=q.given&&q.given.length?`<div class="q-given">${q.given.map(g=>`<span class="given-chip">${g}</span>`).join('')}</div>`:'';
+  const formulaHtml=q.formula?`<div class="q-formula">\\[${toLatexFormula(q.formula)}\\]</div>`:'';
+
+  const optsHtml=(q.opts||[]).map((opt,i)=>`
+    <button class="opt" id="opt${i}" onclick="selectAnswer(${i})">
+      <span class="opt-letter">${letters[i]}</span>
+      <span class="opt-text">${opt.l}</span>
+    </button>
+  `).join('');
+
+  const expHtml=state.mode==='practice'?`
+    <div class="explanation" id="explanation">
+      <div class="exp-label">Pembahasan</div>
+      <div class="exp-text">${q.explain||''}</div>
+      <div class="exp-steps">${(q.steps||[]).map((s,i)=>`<span class="step">${i+1}. ${s}</span><br>`).join('')}</div>
+    </div>`:'';
+
+  document.getElementById('quizBody').innerHTML=`
+    <div class="q-meta">
+      <div class="q-num">${String(state.idx+1).padStart(2,'0')}</div>
+      <div class="q-chapter-tag">${q.chLabel}</div>
+      <div class="q-shuffled">Soal ${state.idx+1}/${total}</div>
+    </div>
+    <div class="q-card">
+      <div class="q-text">${q.q}</div>
+      ${formulaHtml}${givenHtml}
+    </div>
+    <div class="options">${optsHtml}</div>
+    ${expHtml}
+    <div class="card-footer">
+      <button class="btn" onclick="usePerk('skip')">⏭ Skip</button>
+      <button class="btn primary" id="nextBtn" onclick="nextQ()" style="display:none">
+        ${state.idx+1>=state.questions.length?'Lihat Hasil →':'Soal Berikutnya →'}
+      </button>
+    </div>
+  `;
+  queueTypeset();
+}
+
+function selectAnswer(idx){
+  if(state.answered)return;
+  state.answered=true;
+  const q=state.activeQuestion;
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach(o=>o.disabled=true);
+
+  const chosen=q.opts[idx];
+  const correctIdx=q.opts.findIndex(o=>answersEqual(o.v,q.ans));
+
+  let correct=answersEqual(chosen.v,q.ans);
+
+  if(correct){
+    opts[idx].classList.add('correct');
+    const earned=state.doubleActive?20:10;
+    addCoins(earned,opts[idx]);
+    state.score++;
+    if(state.mode==='practice')toast('+'+earned+'🪙  Benar!','good');
+  }else{
+    opts[idx].classList.add('wrong');
+    if(correctIdx>=0)opts[correctIdx].classList.add('correct');
+    state.wrong++;
+    if(state.mode==='practice')toast('Salah — pelajari pembahasannya','bad');
+  }
+
+  if(state.mode==='practice'){
+    const exp=document.getElementById('explanation');
+    if(exp)exp.classList.add('show');
+  }
+
+  state.history.push({
+    q:q.q,
+    chLabel:q.chLabel,
+    chosen:chosen.l,
+    correct:q.opts.find(o=>answersEqual(o.v,q.ans))?.l||formatAnyAnswer(q.ans),
+    isCorrect:correct,
+    explain:q.explain,
+    steps:q.steps,
+  });
+
+  document.getElementById('nextBtn').style.display='inline-block';
+
+  if(state.doubleActive){
+    state.doubleActiveCount=(state.doubleActiveCount||0)+1;
+    if(state.doubleActiveCount>=5){state.doubleActive=false;state.doubleActiveCount=0;toast('2× koin habis','info');}
+  }
+}
+
+function nextQ(){
+  state.idx++;
+  renderQuestion();
+}
+
+// ══════════════════════════════════════
+// PERKS
+// ══════════════════════════════════════
+function updatePerkCounts(){
+  Object.entries(state.perks).forEach(([k,v])=>{
+    const el=document.getElementById('cnt'+capitalize(k));
+    if(el)el.textContent=v;
+    const btn=document.getElementById('perk'+capitalize(k));
+    if(btn)btn.disabled=v<=0;
+  });
+}
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+function usePerk(id){
+  const cost={
+    '5050':0,'reveal':0,'skip':0,'freeze':0,'double':0
+  };// cost is 0 because you already bought them
+  if(state.perks[id]<=0){toast('Kamu tidak punya perk ini!','info');return;}
+
+  if(id==='5050'){
+    if(state.answered){toast('Sudah terlambat!','info');return;}
+    const q=state.activeQuestion;
+    const correctIdx=q.opts.findIndex(o=>answersEqual(o.v,q.ans));
+    let eliminated=0;
+    document.querySelectorAll('.opt').forEach((btn,i)=>{
+      if(i!==correctIdx&&eliminated<2&&!btn.disabled){
+        btn.classList.add('eliminated');
+        eliminated++;
+      }
+    });
+    state.perks[id]--;
+    toast('50/50 digunakan!','info');
+  }
+  else if(id==='reveal'){
+    if(state.answered){toast('Sudah terlambat!','info');return;}
+    const q=state.activeQuestion;
+    const correctIdx=q.opts.findIndex(o=>answersEqual(o.v,q.ans));
+    document.querySelectorAll('.opt').forEach((btn,i)=>{btn.disabled=true;});
+    document.querySelectorAll('.opt')[correctIdx]?.classList.add('correct');
+    state.answered=true;
+    state.skipped++;
+    state.history.push({
+      q:state.activeQuestion.q,chLabel:state.activeQuestion.chLabel,
+      chosen:'[Reveal digunakan]',correct:q.opts[correctIdx]?.l || formatAnyAnswer(q.ans),
+      isCorrect:false,explain:q.explain,steps:q.steps,
+    });
+    if(state.mode==='practice'){const exp=document.getElementById('explanation');if(exp)exp.classList.add('show');}
+    document.getElementById('nextBtn').style.display='inline-block';
+    state.perks[id]--;
+    toast('Jawaban ditampilkan','info');
+  }
+  else if(id==='skip'){
+    if(state.answered){nextQ();return;}
+    state.skipped++;
+    state.history.push({
+      q:state.activeQuestion.q,chLabel:state.activeQuestion.chLabel,
+      chosen:'[Dilewati]',correct:'—',isCorrect:false,explain:'',steps:[],
+    });
+    state.perks[id]--;
+    state.idx++;
+    renderQuestion();
+    toast('Soal dilewati','info');
+  }
+  else if(id==='freeze'){
+    if(state.mode!=='mock'){toast('Hanya untuk Mock Mode!','info');return;}
+    state.frozen=true;
+    state.perks[id]--;
+    toast('Timer dibekukan 60 detik!','info');
+    setTimeout(()=>{state.frozen=false;toast('Timer berjalan lagi','info');},60000);
+  }
+  else if(id==='double'){
+    state.doubleActive=true;
+    state.doubleActiveCount=0;
+    state.perks[id]--;
+    toast('2× Koin aktif untuk 5 soal!','good');
+  }
+
+  updatePerkCounts();
+  saveState();
+}
+
+// ══════════════════════════════════════
+// SHOP
+// ══════════════════════════════════════
+function renderShop(){
+  document.getElementById('shopCoins').textContent=state.coins;
+  document.getElementById('shopGrid').innerHTML=SHOP_ITEMS.map(item=>`
+    <div class="shop-item">
+      <span class="si-icon">${item.icon}</span>
+      <div class="si-name">${item.name}</div>
+      <div class="si-desc">${item.desc}</div>
+      <div class="si-footer">
+        <span class="si-owned">Dimiliki: ${state.perks[item.id]||0}</span>
+        <button class="si-buy" onclick="buyItem('${item.id}')" ${state.coins<item.cost?'disabled':''}>
+          🪙${item.cost} Beli
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function buyItem(id){
+  const item=SHOP_ITEMS.find(i=>i.id===id);
+  if(!item||state.coins<item.cost)return;
+  state.coins-=item.cost;
+  state.perks[id]=(state.perks[id]||0)+1;
+  saveState();
+  renderShop();
+  toast(`${item.name} dibeli!`,'good');
+}
+
+// ══════════════════════════════════════
+// COINS
+// ══════════════════════════════════════
+function addCoins(n,el){
+  state.coins+=n;
+  saveState();
+  if(el){
+    const rect=el.getBoundingClientRect();
+    const pop=document.createElement('div');
+    pop.className='coin-pop';
+    pop.textContent='+'+n+'🪙';
+    pop.style.left=(rect.left+rect.width/2-20)+'px';
+    pop.style.top=(rect.top-10)+'px';
+    document.body.appendChild(pop);
+    setTimeout(()=>pop.remove(),1200);
+  }
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function toast(msg,type='info'){
+  const t=document.createElement('div');
+  t.className=`feedback-toast ${type}`;
+  t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2000);
+}
+
+// ══════════════════════════════════════
+// END QUIZ / REVIEW
+// ══════════════════════════════════════
+function endQuiz(){
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  saveState();
+
+  const total=state.questions.length;
+  const answered=state.score+state.wrong;
+  const pct=answered>0?Math.round(state.score/answered*100):0;
+  const grade=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'E';
+
+  if(pct>state.bestScore){state.bestScore=pct;saveState();}
+
+  document.getElementById('reviewGrade').textContent=grade;
+  document.getElementById('reviewGrade').style.color=pct>=70?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+  document.getElementById('reviewSub').textContent=`${pct}% — ${state.score} benar dari ${total} soal`;
+
+  document.getElementById('reviewStats').innerHTML=`
+    <div class="rs"><span class="rs-n">${total}</span><span class="rs-l">Total</span></div>
+    <div class="rs"><span class="rs-n g">${state.score}</span><span class="rs-l">Benar</span></div>
+    <div class="rs"><span class="rs-n r">${state.wrong}</span><span class="rs-l">Salah</span></div>
+    <div class="rs"><span class="rs-n a">${state.skipped}</span><span class="rs-l">Skip</span></div>
+  `;
+
+  document.getElementById('reviewList').innerHTML=state.history.map((h,i)=>`
+    <div class="review-item ${h.isCorrect?'correct':h.chosen==='[Dilewati]'?'skipped':'wrong'}">
+      <div class="ri-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="ri-body">
+        <div class="ri-q">${h.chLabel} — ${h.q.replace(/<[^>]+>/g,'').slice(0,80)}...</div>
+        <div class="ri-ans">
+          <span class="ri-your ${h.isCorrect?'ok':''}">Kamu: ${h.chosen}</span>
+          ${!h.isCorrect&&h.correct?`<span class="ri-correct">Benar: ${h.correct}</span>`:''}
+        </div>
+        ${h.explain?`<button class="ri-toggle" onclick="toggleExp(this)">Lihat Pembahasan ↓</button>
+        <div class="ri-exp"><div class="exp-text">${h.explain}</div>
+        <div class="exp-steps">${(h.steps||[]).map((s,j)=>`<span class="step">${j+1}. ${s}</span><br>`).join('')}</div></div>`:``}
+      </div>
+    </div>
+  `).join('');
+  queueTypeset();
+
+  showScreen('reviewScreen');
+}
+
+function toggleExp(btn){
+  const exp=btn.nextElementSibling;
+  exp.classList.toggle('show');
+  btn.textContent=exp.classList.contains('show')?'Tutup Pembahasan ↑':'Lihat Pembahasan ↓';
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+updateHomeStats();
+updatePerkCounts();
+</script>
+</body>
+</html>
